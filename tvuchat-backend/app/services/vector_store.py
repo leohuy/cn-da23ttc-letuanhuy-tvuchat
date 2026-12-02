@@ -16,7 +16,7 @@ class VectorStoreService:
         self.dimension = 768  # Kích thước vector chuẩn tương thích FAISS
         self.index = None
         self.metadata_store: List[Dict[str, Any]] = []
-        self.embedding_model = "models/gemini-embedding-001"
+        self.embedding_model = "gemini-embedding-001"
         self._load_or_create_index()
 
     def _load_or_create_index(self):

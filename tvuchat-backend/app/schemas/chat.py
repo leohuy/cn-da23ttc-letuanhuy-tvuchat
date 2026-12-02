@@ -1,6 +1,3 @@
-from pydantic import BaseModel
-from typing import List, Optional
-
 from datetime import datetime
 from typing import List, Optional, Any
 from pydantic import BaseModel
@@ -13,7 +10,7 @@ class CitationSchema(BaseModel):
 class ChatMessageRequest(BaseModel):
     message: str
     conversation_id: Optional[str] = None
-    # khoa_tuyen_sinh giờ là tùy chọn (Optional)
+    # khoa_tuyen_sinh giờ là tùy chọn
     khoa_tuyen_sinh: Optional[str] = None
 
 class ChatMessageResponse(BaseModel):

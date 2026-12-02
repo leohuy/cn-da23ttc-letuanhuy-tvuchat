@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVUCHAT - Trợ lý Học vụ AI | Đại học Trà Vinh</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        tvuBlue: '#0054A6',
+                        tvuBlueDark: '#003B73',
+                        tvuGreen: '#16A34A',
+                        tvuGold: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Marked.js (Render Markdown) & DOMPurify (Bảo mật chống XSS) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+
+    <style>
+        /* Định dạng nội dung Markdown trong tin nhắn của Bot */
+        .markdown-body p {
+            margin-bottom: 0.65rem;
+            line-height: 1.65;
+        }
+
+        .markdown-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .markdown-body ul {
+            list-style-type: disc;
+            padding-left: 1.4rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .markdown-body ol {
+            list-style-type: decimal;
+            padding-left: 1.4rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .markdown-body li {
+            margin-bottom: 0.3rem;
+            line-height: 1.6;
+        }
+
+        .markdown-body strong {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .markdown-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.75rem 0;
+            font-size: 0.875rem;
+        }
+
+        .markdown-body th,
+        .markdown-body td {
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+        }
+
+        .markdown-body th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        /* Con trỏ nhấp nháy khi đang stream chữ realtime */
+        .streaming-cursor::after {
+            content: "▋";
+            display: inline-block;
+            color: #16A34A;
+            margin-left: 3px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Tùy chỉnh thanh cuộn gọn gàng */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans h-screen overflow-hidden flex">
+
+    <!-- LỚP PHỦ MOBILE KHI MỞ SIDEBAR -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden">
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CỘT 1: SIDEBAR LỊCH SỬ TRÒ CHUYỆN & HỒ SƠ SINH VIÊN                    -->
+    <!-- ===================================================================== -->
+    <aside id="sidebar"
+        class="fixed lg:static inset-y-0 left-0 z-30 w-72 bg-slate-900 text-slate-100 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+
+        <!-- Header Thương hiệu TVU -->
+        <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-9 h-9 rounded-xl bg-tvuBlue text-white flex items-center justify-center font-bold text-sm shadow">
+                    TVU
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-bold text-base tracking-tight text-white">TVUCHAT</span>
+                        <span class="w-2 h-2 rounded-full bg-tvuGreen" title="Hệ thống sẵn sàng"></span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Trợ lý Học vụ Đại học Xanh</p>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <!-- Nút Tạo cuộc trò chuyện mới (Màu Xanh Lá Đại học Xanh) -->
+        <div class="p-3">
+            <button onclick="startNewChat()"
+                class="w-full bg-tvuGreen hover:bg-emerald-600 text-white font-semibold py-2.5 px-4 rounded-xl shadow-md shadow-emerald-950/40 flex items-center justify-center gap-2 transition-all text-sm">
+                <span class="text-lg leading-none">+</span>
+                <span>Cuộc trò chuyện mới</span>
+            </button>
+        </div>
+
+        <!-- Danh sách Lịch sử Hội thoại -->
+        <div class="flex-1 overflow-y-auto px-3 py-2 space-y-1">
+            <div class="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Lịch sử tra cứu
+            </div>
+            <div id="conversation-list" class="space-y-1">
+                <!-- Danh sách hội thoại sẽ được JS render tự động tại đây -->
+                <div class="text-xs text-slate-500 px-2 py-4 text-center">Đang tải lịch sử...</div>
+            </div>
+        </div>
+
+        <!-- Footer Sidebar: Hồ sơ Sinh viên & Đăng xuất -->
+        <div class="p-3 border-t border-slate-800 bg-slate-950/60">
+            <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-800/60">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="user-avatar"
+                        class="w-9 h-9 rounded-full bg-tvuBlue text-white flex items-center justify-center font-bold text-sm shrink-0">
+                        SV
+                    </div>
+                    <div class="min-w-0">
+                        <p id="user-fullname" class="text-sm font-semibold text-white truncate">Sinh viên TVU</p>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <span id="user-khoa-badge"
+                                class="inline-block px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                K23
+                            </span>
+                            <span class="text-[11px] text-slate-400 truncate">Chính quy</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="handleLogout()" title="Đăng xuất"
+                    class="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-700/60 rounded-lg transition-colors shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- CỘT 2: KHU VỰC CHAT CHÍNH (MAIN WORKSPACE)                            -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 flex flex-col h-full min-w-0 bg-slate-50">
+
+        <!-- Top Header Bar -->
+        <header class="h-14 bg-white border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <button onclick="toggleSidebar()"
+                    class="lg:hidden p-2 -ml-2 text-slate-600 hover:bg-slate-100 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+                <h2 id="chat-header-title" class="font-semibold text-slate-800 text-sm sm:text-base truncate">
+                    Cuộc trò chuyện mới
+                </h2>
+            </div>
+
+            <!-- Badge hiển thị Khóa tuyển sinh đang áp dụng tự động từ JWT -->
+            <!-- <div class="flex items-center gap-2 shrink-0">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tvuGreen"></span>
+                    <span>Quy chế áp dụng: <strong id="header-khoa-label">K23</strong></span>
+                </span>
+            </div> -->
+        </header>
+
+        <!-- Khung Hiển thị Tin nhắn (Message Feed) -->
+        <div id="messages-container" class="flex-1 overflow-y-auto px-4 lg:px-8 py-6">
+            <div class="max-w-3xl mx-auto space-y-6">
+
+                <!-- MÀN HÌNH CHÀO (EMPTY STATE - Ẩn đi khi bắt đầu có tin nhắn) -->
+                <div id="empty-state" class="py-10 text-center space-y-6">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-gradient-to-br from-tvuBlue to-tvuGreen text-white flex items-center justify-center font-bold text-2xl mx-auto shadow-lg shadow-tvuBlue/20">
+                        TVU
+                    </div>
+                    <div class="space-y-2">
+                        <h3 id="welcome-heading" class="text-xl sm:text-2xl font-bold text-slate-800">
+                            Xin chào! Bạn cần tra cứu quy chế gì hôm nay?
+                        </h3>
+                        <p class="text-sm text-slate-500 max-w-lg mx-auto">
+                            Mọi câu trả lời đều được đối chiếu trực tiếp từ văn bản quy chế đào tạo của Đại học
+                            Trà Vinh kèm trích dẫn số trang cụ thể.
+                        </p>
+                    </div>
+
+                    <!-- 4 Thẻ Câu hỏi Gợi ý Nhanh (Quick Prompts) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto text-left pt-2">
+                        <button onclick="sendQuickPrompt('Điều kiện để sinh viên được xét công nhận tốt nghiệp là gì?')"
+                            class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-tvuBlue hover:shadow-md transition-all group">
+                            <div
+                                class="text-xs font-semibold text-tvuBlue mb-1 group-hover:translate-x-0.5 transition-transform">
+                                Tốt nghiệp & Ra trường</div>
+                            <p class="text-sm text-slate-700 font-medium">Điều kiện để sinh viên được xét công nhận tốt
+                                nghiệp là gì?</p>
+                        </button>
+
+                        <button
+                            onclick="sendQuickPrompt('Quy định về đăng ký học lại và học cải thiện điểm như thế nào?')"
+                            class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-tvuGreen hover:shadow-md transition-all group">
+                            <div
+                                class="text-xs font-semibold text-tvuGreen mb-1 group-hover:translate-x-0.5 transition-transform">
+                                Học phần & Điểm số</div>
+                            <p class="text-sm text-slate-700 font-medium">Quy định về đăng ký học lại và học cải thiện
+                                điểm như thế nào?</p>
+                        </button>
+
+                        <button
+                            onclick="sendQuickPrompt('Thủ tục và điều kiện xin tạm dừng học tập, bảo lưu kết quả ra sao?')"
+                            class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-tvuGold hover:shadow-md transition-all group">
+                            <div
+                                class="text-xs font-semibold text-amber-600 mb-1 group-hover:translate-x-0.5 transition-transform">
+                                Bảo lưu & Tạm dừng</div>
+                            <p class="text-sm text-slate-700 font-medium">Thủ tục và điều kiện xin tạm dừng học tập, bảo
+                                lưu kết quả ra sao?</p>
+                        </button>
+
+                        <button
+                            onclick="sendQuickPrompt('Cách tính điểm trung bình tích lũy và xếp loại học lực theo hệ 4?')"
+                            class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-tvuBlue hover:shadow-md transition-all group">
+                            <div
+                                class="text-xs font-semibold text-tvuBlue mb-1 group-hover:translate-x-0.5 transition-transform">
+                                Đánh giá Học lực</div>
+                            <p class="text-sm text-slate-700 font-medium">Cách tính điểm trung bình tích lũy và xếp loại
+                                học lực theo hệ 4?</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DANH SÁCH TIN NHẮN THỰC TẾ -->
+                <div id="messages-list" class="space-y-6 hidden"></div>
+
+            </div>
+        </div>
+
+        <!-- Khung Nhập Câu Hỏi Phía Dưới  -->
+        <div class="bg-white border-t border-slate-200 p-3 sm:p-4 shrink-0">
+            <div class="max-w-3xl mx-auto">
+                <form id="chat-form"
+                    class="relative flex items-end gap-2 bg-slate-50 border border-slate-300 focus-within:border-tvuBlue focus-within:ring-2 focus-within:ring-tvuBlue/15 rounded-2xl p-2 transition-all">
+                    <textarea id="message-input" rows="1" placeholder="Nhập câu hỏi của bạn..."
+                        class="w-full bg-transparent px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none resize-none max-h-36"></textarea>
+
+                    <!-- Nút Gửi tin nhắn -->
+                    <button type="submit" id="btn-send"
+                        class="bg-tvuBlue hover:bg-tvuBlueDark text-white p-2.5 rounded-xl transition-all shrink-0 shadow-sm disabled:opacity-50"
+                        title="Gửi câu hỏi">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                        </svg>
+                    </button>
+
+                    <!-- Nút Dừng Streaming-->
+                    <button type="button" id="btn-stop" onclick="stopStreaming()"
+                        class="hidden bg-red-500 hover:bg-red-600 text-white p-2.5 rounded-xl transition-all shrink-0 shadow-sm"
+                        title="Dừng trả lời">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                            <rect x="5" y="5" width="10" height="10" rx="1.5" />
+                        </svg>
+                    </button>
+                </form>
+                <!-- <p class="text-[11px] text-center text-slate-400 mt-2">
+                    TVUBOT sử dụng công nghệ RAG đối chiếu văn bản quy chế TVU. Luôn kiểm tra thẻ trích dẫn nguồn đi
+                    kèm.
+                </p> -->
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL XEM CHI TIẾT TRÍCH DẪN NGUỒN -->
+    <div id="citation-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-amber-200 animate-fade-in">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span
+                        class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">📄</span>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-base">Nguồn Trích Dẫn Quy Chế</h4>
+                        <p class="text-xs text-slate-500">Căn cứ pháp lý được AI sử dụng</p>
+                    </div>
+                </div>
+                <button onclick="closeCitationModal()"
+                    class="text-slate-400 hover:text-slate-600 p-1 text-lg leading-none">✕</button>
+            </div>
+
+            <div class="py-4 space-y-3 text-sm">
+                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80">
+                    <span class="text-xs font-semibold text-amber-800 uppercase block mb-0.5">Số hiệu Quyết định / Văn
+                        bản</span>
+                    <p id="modal-decision-number" class="font-bold text-slate-900 text-base">---</p>
+                </div>
+
+                <div>
+                    <span class="text-xs font-semibold text-slate-500 uppercase block mb-0.5">Tên văn bản quy chế</span>
+                    <p id="modal-doc-title" class="text-slate-800 font-medium leading-relaxed">---</p>
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <span class="text-xs font-semibold text-slate-500 uppercase">Vị trí trích xuất</span>
+                    <span id="modal-page-number"
+                        class="px-3 py-1 rounded-full bg-tvuBlue/10 text-tvuBlue font-bold text-xs">
+                        Trang --
+                    </span>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeCitationModal()"
+                    class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition-colors">
+                    Đóng lại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+
+</html>

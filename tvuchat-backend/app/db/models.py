@@ -84,6 +84,7 @@ class Conversation(Base):
     user_id = Column(String(128), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     title = Column(String(255), nullable=False)
     scope_type = Column(String(20), default="GENERAL")          # GENERAL hoặc PROFILE
+    topic = Column(String(100), nullable=True)                  # Chủ đề học vụ TVU
     created_at = Column(DateTime, default=datetime.utcnow)
 
     user = relationship("User", back_populates="conversations")

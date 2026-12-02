@@ -46,7 +46,7 @@ def extract_and_chunk_pdf(file_path: str, chunk_size: int = 600, overlap: int = 
                 page_text = page.extract_text() or ""
                 cleaned_text = clean_vietnamese_text(page_text)
                 
-                # Nếu trang ít chữ -> Thử chạy OCR
+                # Nếu trang ít chữ -> chạy OCR
                 if len(cleaned_text.strip()) < 30:
                     print(f"[OCR] Trang {page_num} khong co text thuan, dang chay OCR...")
                     ocr_raw = ocr_page_image(file_path, page_num)

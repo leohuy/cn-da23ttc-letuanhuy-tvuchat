@@ -15,6 +15,7 @@ from app.schemas.chat import (
     MessageDetailResponse
 )
 from app.services.gemini_service import generate_rag_response, generate_rag_response_stream
+from app.services.topic_service import classify_academic_topic
 
 router = APIRouter()
 
@@ -46,7 +47,8 @@ def send_message(
             id=conversation_id,
             user_id=current_user.id,  # Gán ID sinh viên đang đăng nhập
             title=payload.message[:50],
-            scope_type="GENERAL"
+            scope_type="GENERAL",
+            topic=classify_academic_topic(payload.message)
         )
         db.add(conv)
         db.commit()
@@ -179,7 +181,8 @@ def send_message_stream(
             id=conversation_id,
             user_id=current_user.id,
             title=payload.message[:50],
-            scope_type="GENERAL"
+            scope_type="GENERAL",
+            topic=classify_academic_topic(payload.message)
         )
         db.add(conv)
         db.commit()

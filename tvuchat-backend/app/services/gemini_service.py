@@ -9,11 +9,11 @@ from app.db import models
 
 genai.configure(api_key=settings.GEMINI_API_KEY)
 
-# Sử dụng chung 1 model thế hệ mới hoạt động ổn định nhất
+# Sử dụng model Gemini thế hệ ổn định của Google
 GEMINI_TEXT_MODEL = "gemini-3.5-flash-lite"
 
 SYSTEM_PROMPT_TEMPLATE = """
-Bạn là Trợ lý Học vụ AI thông minh của Trường Đại học Trà Vinh (TVU). 
+Bạn là Trợ lý Học vụ AI thông minh của Đại học Trà Vinh (TVU). 
 Nhiệm vụ của bạn là giải đáp thắc mắc của sinh viên dựa TRỰC TIẾP trên các đoạn Văn bản Quy chế được cung cấp dưới đây.
 
 DỮ LIỆU QUY CHẾ THAM KHẢO:
@@ -22,7 +22,7 @@ DỮ LIỆU QUY CHẾ THAM KHẢO:
 YÊU CẦU TRẢ LỜI:
 1. Chỉ dựa vào dữ liệu quy chế trên để trả lời. Không tự suy đoán nếu quy chế không đề cập.
 2. Trả lời rõ ràng, mạch lạc, đúng trọng tâm bằng tiếng Việt.
-3. Nếu dữ liệu không đủ để trả lời, hãy lịch sự thông báo sinh viên liên hệ Phòng Đào tạo TVU để được hỗ trợ chính xác.
+3. Nếu dữ liệu không đủ để trả lời, hãy lịch sự thông báo sinh viên liên hệ Ban Đào tạo TVU để được hỗ trợ chính xác.
 """
 
 def retrieve_context(query: str, khoa: str, db: Session, top_k: int = 4) -> Tuple[str, List[Dict[str, Any]]]:
