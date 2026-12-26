@@ -1,0 +1,70 @@
+/* Định dạng nội dung Markdown trong câu trả lời của hệ thống */
+.markdown-body p {
+    margin-bottom: 0.65rem;
+    line-height: 1.65;
+}
+
+.markdown-body p:last-child {
+    margin-bottom: 0;
+}
+
+.markdown-body ul {
+    list-style-type: disc;
+    padding-left: 1.4rem;
+    margin-bottom: 0.65rem;
+}
+
+.markdown-body ol {
+    list-style-type: decimal;
+    padding-left: 1.4rem;
+    margin-bottom: 0.65rem;
+}
+
+.markdown-body li {
+    margin-bottom: 0.3rem;
+    line-height: 1.6;
+}
+
+.markdown-body strong {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-size: 0.875rem;
+}
+
+.markdown-body th,
+.markdown-body td {
+    border: 1px solid #cbd5e1;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+
+.markdown-body th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+}
+
+/* Con trỏ nhấp nháy khi đang stream chữ thời gian thực */
+.streaming-cursor::after {
+    content: "▋";
+    display: inline-block;
+    color: #16A34A;
+    margin-left: 3px;
+    animation: tvuCursorBlink 0.8s infinite;
+}
+
+@keyframes tvuCursorBlink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+

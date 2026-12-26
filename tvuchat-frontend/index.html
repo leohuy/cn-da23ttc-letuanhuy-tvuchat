@@ -4,218 +4,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TVUBOT - Trợ lý Học vụ AI | Đại học Trà Vinh</title>
+    <title>TVUCHAT | Tra cứu quy chế đào tạo Đại học Trà Vinh</title>
+    <link rel="icon" type="image/jpeg" href="assets/tvu-logo.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        tvuBlue: '#0054A6',
-                        tvuBlueDark: '#003B73',
-                        tvuGreen: '#16A34A',
-                        tvuGold: '#F59E0B',
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/base.css">
 </head>
 
 <body class="bg-slate-100 min-h-screen flex items-center justify-center p-4 font-sans text-slate-800">
 
-    <!-- Container Card Chính-->
     <div
-        class="max-w-5xl w-full bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-slate-200/60">
+        class="max-w-4xl w-full bg-white rounded-xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-slate-200">
 
-        <!-- CỘT TRÁI: BANNER THƯƠNG HIỆU ĐẠI HỌC XANH TVU (5/12 cột trên Desktop) -->
+        <!-- Cột trái: Thông tin cổng tra cứu -->
         <div
-            class="lg:col-span-5 bg-gradient-to-br from-tvuBlue via-tvuBlueDark to-emerald-800 text-white p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden">
-            <!-- Họa tiết trang trí nền -->
-            <div class="absolute -top-16 -right-16 w-48 h-48 bg-tvuGreen/20 rounded-full blur-2xl"></div>
-            <div class="absolute -bottom-20 -left-16 w-56 h-56 bg-tvuGold/20 rounded-full blur-2xl"></div>
-
-            <div class="relative z-10">
-                <!-- Badge Đại học Xanh -->
-                <div
-                    class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-6 border border-white/20">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>ĐẠI HỌC XANH</span>
-                </div>
-
-                <!-- Logo & Tên hệ thống -->
-                <div class="flex items-center gap-3 mb-4">
-                    <div
-                        class="w-12 h-12 rounded-2xl bg-white text-tvuBlue flex items-center justify-center font-bold text-xl shadow-md">
-                        TVU
-                    </div>
+            class="lg:col-span-5 bg-tvuBlue text-white p-8 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3 pb-6 border-b border-white/15">
+                    <img src="assets/tvu-logo.jpg" alt="Logo Đại học Trà Vinh"
+                        class="w-11 h-11 rounded-full bg-white p-0.5 object-contain shrink-0">
                     <div>
-                        <h1 class="text-2xl font-bold tracking-tight">TVUCHAT AI</h1>
-                        <p class="text-blue-200 text-xs">Đại học Trà Vinh</p>
+                        <h1 class="text-lg font-bold tracking-tight">TVUCHAT</h1>
+                        <p class="text-blue-100 text-xs">Trường Đại học Trà Vinh</p>
                     </div>
                 </div>
 
-                <p class="text-blue-100 text-sm leading-relaxed mt-4">
-                    Hệ thống hỏi đáp quy chế đào tạo, học vụ và công tác sinh viên thông minh. Tra cứu chính xác theo
-                    từng khóa tuyển sinh kèm trích dẫn văn bản gốc.
+                <h2 class="text-base font-semibold text-white mt-6">
+                    Cổng tra cứu quy chế và công tác học vụ
+                </h2>
+                <p class="text-blue-100 text-sm leading-relaxed mt-2">
+                    Tra cứu quy định học phần, điểm rèn luyện, học bổng, bảo lưu và điều kiện xét tốt nghiệp theo đúng khóa tuyển sinh.
                 </p>
+
+                <ul class="mt-6 space-y-2.5 text-xs text-blue-100">
+                    <li class="flex items-start gap-2">
+                        <span class="mt-1 w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                        <span>Lọc văn bản đang có hiệu lực theo khóa K21 đến K25.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="mt-1 w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                        <span>Đối chiếu trực tiếp số quyết định và trang PDF gốc.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="mt-1 w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                        <span>Hỗ trợ tài khoản sinh viên và giảng viên nhà trường.</span>
+                    </li>
+                </ul>
             </div>
 
-            <!-- Danh sách tính năng nổi bật -->
-            <!-- <div class="relative z-10 mt-8 space-y-3 border-t border-white/15 pt-6 text-sm">
-                <div class="flex items-center gap-3">
-                    <span
-                        class="w-6 h-6 rounded-lg bg-tvuGreen/30 text-emerald-300 flex items-center justify-center text-xs font-bold">✓</span>
-                    <span class="text-blue-50">Cá nhân hóa quy chế theo Khóa học (K21 - K25)</span>
-                </div>
-                <div class="flex items-center gap-3">
-                    <span
-                        class="w-6 h-6 rounded-lg bg-tvuGold/30 text-amber-300 flex items-center justify-center text-xs font-bold">✓</span>
-                    <span class="text-blue-50">Đối chiếu minh bạch số Quyết định & số Trang</span>
-                </div>
-                <div class="flex items-center gap-3">
-                    <span
-                        class="w-6 h-6 rounded-lg bg-blue-400/30 text-blue-200 flex items-center justify-center text-xs font-bold">✓</span>
-                    <span class="text-blue-50">Phản hồi tức thì 24/7 hỗ trợ sinh viên TVU</span>
-                </div>
-            </div> -->
+            <p class="text-[11px] text-blue-200 pt-6 border-t border-white/15 mt-8">
+                Khoa Công nghệ thông tin, Trường Kỹ thuật và Công nghệ
+            </p>
         </div>
 
-        <!-- CỘT PHẢI: KHU VỰC FORM ĐĂNG NHẬP & ĐĂNG KÝ (7/12 cột trên Desktop) -->
-        <div class="lg:col-span-7 p-8 lg:p-10 flex flex-col justify-center">
+        <!-- Cột phải: Đăng nhập và đăng ký -->
+        <div class="lg:col-span-7 p-8 flex flex-col justify-center">
 
-            <!-- Thanh chuyển đổi Tab -->
             <div class="flex border-b border-slate-200 mb-6">
-                <button id="tab-login" type="button" onclick="switchAuthTab('login')"
-                    class="pb-3 px-4 text-sm font-semibold border-b-2 border-tvuGreen text-tvuBlue transition-all">
-                    Đăng nhập hệ thống
+                <button id="tab-login" type="button" data-auth-tab="login"
+                    class="pb-2.5 px-4 text-sm font-semibold border-b-2 border-tvuGreen text-tvuBlue transition-colors">
+                    Đăng nhập
                 </button>
-                <button id="tab-register" type="button" onclick="switchAuthTab('register')"
-                    class="pb-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-600 transition-all">
-                    Đăng ký tài khoản mới
+                <button id="tab-register" type="button" data-auth-tab="register"
+                    class="pb-2.5 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-600 transition-colors">
+                    Đăng ký tài khoản
                 </button>
             </div>
 
-            <!-- FORM 1: ĐĂNG NHẬP -->
-            <form id="login-form" class="space-y-5">
+            <!-- Form đăng nhập -->
+            <form id="login-form" class="space-y-4">
                 <div>
-                    <h2 class="text-xl font-bold text-slate-800">Chào mừng bạn trở lại!</h2>
-                    <p class="text-xs text-slate-500 mt-1">Đăng nhập bằng Mã số sinh viên (MSSV) hoặc Email đã đăng ký.
-                    </p>
+                    <h2 class="text-lg font-bold text-slate-800">Đăng nhập hệ thống</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Sử dụng mã số sinh viên hoặc email trường đã đăng ký.</p>
                 </div>
 
                 <div>
                     <label for="login-identifier"
-                        class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Email hoặc MSSV
+                        class="block text-xs font-medium text-slate-700 mb-1">
+                        Email hoặc mã số sinh viên
                     </label>
                     <input type="text" id="login-identifier" required
-                        placeholder="Ví dụ: 110123105 hoặc sv@st.tvu.edu.vn"
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue focus:ring-2 focus:ring-tvuBlue/20 transition-all">
+                        placeholder="110123105 hoặc sv@st.tvu.edu.vn"
+                        class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
                 </div>
 
                 <div>
                     <label for="login-password"
-                        class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        class="block text-xs font-medium text-slate-700 mb-1">
                         Mật khẩu
                     </label>
                     <div class="relative">
-                        <input type="password" id="login-password" required placeholder="Nhập mật khẩu của bạn"
-                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue focus:ring-2 focus:ring-tvuBlue/20 transition-all pr-12">
-                        <button type="button" onclick="togglePasswordVisibility('login-password')"
-                            class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-medium">
+                        <input type="password" id="login-password" required placeholder="Nhập mật khẩu"
+                            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue pr-12">
+                        <button type="button" data-toggle-password="login-password"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 text-xs font-medium">
                             Hiện
                         </button>
                     </div>
                 </div>
 
                 <button type="submit" id="btn-login-submit"
-                    class="w-full bg-tvuBlue hover:bg-tvuBlueDark text-white font-semibold py-3.5 rounded-xl shadow-md shadow-tvuBlue/20 transition-all flex items-center justify-center gap-2">
-                    <span>Đăng nhập ngay</span>
+                    class="w-full bg-tvuBlue hover:bg-tvuBlueDark text-white font-semibold py-2.5 rounded-lg transition-colors text-sm flex items-center justify-center">
+                    <span>Đăng nhập</span>
                 </button>
+
+                <div class="pt-2 text-center border-t border-slate-100">
+                    <a href="chat.html"
+                        class="inline-block text-xs font-medium text-slate-600 hover:text-tvuBlue hover:underline transition-colors">
+                        Tra cứu nhanh không cần đăng nhập
+                    </a>
+                </div>
             </form>
 
-            <!-- FORM 2: ĐĂNG KÝ (Mặc định ẩn) -->
-            <form id="register-form" class="space-y-4 hidden">
+            <!-- Form đăng ký -->
+            <form id="register-form" class="space-y-3.5 hidden">
                 <div>
-                    <h2 class="text-xl font-bold text-slate-800">Tạo hồ sơ Sinh viên TVU</h2>
-                    <p class="text-xs text-slate-500 mt-1">Thông tin Khóa học giúp AI lọc đúng quy chế áp dụng cho bạn.
-                    </p>
+                    <h2 class="text-lg font-bold text-slate-800">Đăng ký tài khoản</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Dành cho sinh viên và giảng viên Trường Đại học Trà Vinh.</p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="reg-mssv" class="block text-xs font-semibold text-slate-700 mb-1">Mã số sinh viên
-                            (MSSV) *</label>
+                <div>
+                    <span class="block text-xs font-medium text-slate-700 mb-1">Đối tượng</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label
+                            class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 cursor-pointer has-[:checked]:border-tvuBlue has-[:checked]:bg-blue-50/70 has-[:checked]:text-tvuBlue transition-colors">
+                            <input type="radio" name="reg-account-type" value="STUDENT" checked class="accent-tvuBlue">
+                            <span>Sinh viên (@st.tvu.edu.vn)</span>
+                        </label>
+                        <label
+                            class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 cursor-pointer has-[:checked]:border-tvuBlue has-[:checked]:bg-blue-50/70 has-[:checked]:text-tvuBlue transition-colors">
+                            <input type="radio" name="reg-account-type" value="LECTURER" class="accent-tvuBlue">
+                            <span>Giảng viên (@tvu.edu.vn)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div id="reg-mssv-wrap">
+                        <label for="reg-mssv" class="block text-xs font-medium text-slate-700 mb-1">Mã số sinh viên *</label>
                         <input type="text" id="reg-mssv" required
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
                     </div>
-                    <div>
-                        <label for="reg-fullname" class="block text-xs font-semibold text-slate-700 mb-1">Họ và tên
-                            *</label>
+                    <div id="reg-fullname-wrap">
+                        <label for="reg-fullname" class="block text-xs font-medium text-slate-700 mb-1">Họ và tên *</label>
                         <input type="text" id="reg-fullname" required
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div id="reg-student-extra" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="reg-khoa" class="block text-xs font-semibold text-tvuGreen mb-1">Khóa tuyển sinh
-                            *</label>
+                        <label for="reg-khoa" class="block text-xs font-medium text-slate-700 mb-1">Khóa tuyển sinh *</label>
                         <select id="reg-khoa" required
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/40 text-sm font-medium text-slate-800 focus:outline-none focus:border-tvuGreen">
-                            <option value="K21">Khóa 2021 (K21)</option>
-                            <option value="K22">Khóa 2022 (K22)</option>
-                            <option value="K23" selected>Khóa 2023 (K23)</option>
-                            <option value="K24">Khóa 2024 (K24)</option>
-                            <option value="K25">Khóa 2025 (K25)</option>
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:border-tvuBlue">
+                            <option value="K21">Khóa 2021, mã K21</option>
+                            <option value="K22">Khóa 2022, mã K22</option>
+                            <option value="K23" selected>Khóa 2023, mã K23</option>
+                            <option value="K24">Khóa 2024, mã K24</option>
+                            <option value="K25">Khóa 2025, mã K25</option>
                         </select>
                     </div>
                     <div>
-                        <label for="reg-nganh" class="block text-xs font-semibold text-slate-700 mb-1">Ngành học
-                            *</label>
-                        <input type="text" id="reg-nganh"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
+                        <label for="reg-nganh" class="block text-xs font-medium text-slate-700 mb-1">Ngành học *</label>
+                        <input type="text" id="reg-nganh" required
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
                     </div>
                 </div>
 
                 <div>
-                    <label for="reg-email" class="block text-xs font-semibold text-slate-700 mb-1">Email sinh viên
-                        *</label>
+                    <label id="reg-email-label" for="reg-email" class="block text-xs font-medium text-slate-700 mb-1">Email sinh viên *</label>
                     <input type="email" id="reg-email" required placeholder="110123105@st.tvu.edu.vn"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
                 </div>
 
                 <div>
-                    <label for="reg-password" class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu *</label>
+                    <label for="reg-password" class="block text-xs font-medium text-slate-700 mb-1">Mật khẩu *</label>
                     <div class="relative">
-                        <input type="password" id="reg-password" required minlength="6" placeholder="Tối thiểu 6 ký tự"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue pr-12">
-                        <button type="button" onclick="togglePasswordVisibility('reg-password')"
-                            class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-medium">
+                        <input type="password" id="reg-password" required minlength="6" placeholder="Ít nhất 6 ký tự"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue pr-12">
+                        <button type="button" data-toggle-password="reg-password"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 text-xs font-medium">
                             Hiện
                         </button>
                     </div>
                 </div>
 
                 <button type="submit" id="btn-register-submit"
-                    class="w-full bg-tvuGreen hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl shadow-md shadow-tvuGreen/20 transition-all">
-                    <span>Hoàn tất đăng ký</span>
+                    class="w-full bg-tvuGreen hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg transition-colors text-sm">
+                    <span>Đăng ký</span>
                 </button>
             </form>
 
         </div>
     </div>
 
-    <script src="js/config.js"></script>
-    <script src="js/auth.js"></script>
+    <script defer src="js/config.js"></script>
+    <script defer src="js/session.js"></script>
+    <script defer src="js/utils.js"></script>
+    <script defer src="js/ui-feedback.js"></script>
+    <script defer src="js/auth.js"></script>
 </body>
 
 </html>

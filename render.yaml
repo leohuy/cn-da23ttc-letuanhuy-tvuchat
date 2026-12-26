@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: tvuchat
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      ignoredPaths:
+        - reports/**
+        - docs/**
+        - evaluation/**
+        - data/**
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+

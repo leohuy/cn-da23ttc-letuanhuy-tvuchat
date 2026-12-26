@@ -12,7 +12,7 @@ class User(Base):
     id = Column(String(128), primary_key=True)  # UUID hoặc Firebase UID
     email = Column(String(255), unique=True, nullable=False)
     hashed_password = Column(String(255), nullable=True)         # Mật khẩu đã băm bcrypt
-    role = Column(String(20), nullable=False, default="STUDENT")  # GUEST, STUDENT, ADMIN
+    role = Column(String(20), nullable=False, default="STUDENT")  # GUEST, STUDENT, LECTURER, ADMIN
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
@@ -39,7 +39,7 @@ class Document(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     code = Column(String(50), unique=True, nullable=False)      # VD: QC_HOC_VU
     title = Column(String(255), nullable=False)
-    category = Column(String(50), nullable=False)               # HOC_VU, THI, REN_LUAN
+    category = Column(String(50), nullable=False)               # HOC_VU, THI, REN_LUYEN, HOC_PHI
     created_at = Column(DateTime, default=datetime.utcnow)
 
     versions = relationship("DocumentVersion", back_populates="document", cascade="all, delete-orphan")

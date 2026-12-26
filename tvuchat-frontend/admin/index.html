@@ -4,131 +4,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TVUBOT Admin - Quản trị Tri thức & Thống kê Học vụ | TVU</title>
+    <title>TVUCHAT | Quản trị hệ thống Đại học Trà Vinh</title>
+    <link rel="icon" type="image/jpeg" href="../assets/tvu-logo.jpg">
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
+    <!-- Tailwind CSS CDN & Cấu hình màu thương hiệu dùng chung -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        tvuBlue: '#0054A6',
-                        tvuBlueDark: '#003B73',
-                        tvuGreen: '#16A34A',
-                        tvuGold: '#F59E0B',
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="../js/tailwind-config.js"></script>
 
-    <!-- Chart.js CDN để vẽ biểu đồ thống kê trực quan -->
+    <!-- CSS dùng chung -->
+    <link rel="stylesheet" href="../css/base.css">
+
+    <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-    </style>
 </head>
 
 <body class="bg-slate-50 text-slate-800 font-sans h-screen overflow-hidden flex">
 
-    <!-- LỚP PHỦ MOBILE KHI MỞ SIDEBAR -->
-    <div id="admin-sidebar-backdrop" onclick="toggleAdminSidebar()"
+    <!-- Lớp phủ mobile khi mở sidebar -->
+    <div id="admin-sidebar-backdrop" data-action="toggle-admin-sidebar"
         class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden"></div>
 
-    <!-- ===================================================================== -->
-    <!-- CỘT 1: SIDEBAR QUẢN TRỊ VIÊN (ADMIN NAVIGATION)                       -->
-    <!-- ===================================================================== -->
+    <!-- Cột 1: Sidebar quản trị viên -->
     <aside id="admin-sidebar"
         class="fixed lg:static inset-y-0 left-0 z-30 w-72 bg-slate-900 text-slate-100 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
 
-        <!-- Header Thương hiệu TVU Admin -->
+        <!-- Header thương hiệu TVU Admin -->
         <div class="p-4 border-b border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div
-                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-tvuBlue to-tvuGreen text-white flex items-center justify-center font-bold text-sm shadow">
-                    TVU
-                </div>
+                <img src="../assets/tvu-logo.jpg" alt="Logo Đại học Trà Vinh"
+                    class="w-9 h-9 rounded-full bg-white p-0.5 object-contain shrink-0">
                 <div>
                     <div class="flex items-center gap-1.5">
-                        <span class="font-bold text-base tracking-tight text-white">TVUBOT</span>
+                        <span class="font-bold text-sm tracking-tight text-white">TVUCHAT</span>
                         <span
-                            class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">ADMIN</span>
+                            class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-slate-800 text-slate-300 border border-slate-700">Quản
+                            trị</span>
                     </div>
-                    <p class="text-[11px] text-slate-400">Hệ thống Quản trị Học vụ</p>
+                    <p class="text-[11px] text-slate-400">Quản lý quy chế và thống kê</p>
                 </div>
             </div>
-            <button onclick="toggleAdminSidebar()" class="lg:hidden text-slate-400 hover:text-white p-1">
+            <button type="button" data-action="toggle-admin-sidebar"
+                class="lg:hidden text-slate-400 hover:text-white p-1">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
-        <!-- Menu Điều hướng Chính -->
+        <!-- Menu điều hướng chính -->
         <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1.5">
             <div class="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Phân tích & Dữ liệu
+                Danh mục quản lý
             </div>
 
-            <button id="nav-analytics" onclick="switchAdminTab('analytics')"
-                class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 text-white border-l-2 border-tvuGreen transition-all">
+            <button type="button" id="nav-analytics" data-switch-tab="analytics"
+                class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold bg-slate-800 text-white border-l-2 border-tvuGreen transition-colors">
                 <div class="flex items-center gap-2.5">
                     <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-400"></i>
-                    <span>Thống kê Chủ đề hỏi</span>
+                    <span>Thống kê chủ đề hỏi</span>
                 </div>
-                <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-tvuGreen/20 text-emerald-300">Mới</span>
             </button>
 
-            <button id="nav-documents" onclick="switchAdminTab('documents')"
-                class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white transition-all">
+            <button type="button" id="nav-documents" data-switch-tab="documents"
+                class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white transition-colors">
                 <i data-lucide="file-text" class="w-4 h-4 text-slate-400"></i>
-                <span>Quản lý Quy chế & OCR</span>
+                <span>Quản lý văn bản PDF</span>
             </button>
 
-            <button id="nav-chunks" onclick="switchAdminTab('chunks')"
-                class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white transition-all">
+            <button type="button" id="nav-chunks" data-switch-tab="chunks"
+                class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white transition-colors">
                 <i data-lucide="layers" class="w-4 h-4 text-slate-400"></i>
-                <span>Kiểm tra Vector FAISS</span>
+                <span>Kiểm tra đoạn văn bản</span>
+            </button>
+
+            <button type="button" id="nav-users" data-switch-tab="users"
+                class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white transition-colors">
+                <i data-lucide="users" class="w-4 h-4 text-slate-400"></i>
+                <span>Quản lý người dùng</span>
             </button>
 
             <div class="pt-4 mt-4 border-t border-slate-800/80">
                 <div class="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    Chuyển đổi nhanh
+                    Liên kết
                 </div>
                 <a href="../chat.html"
-                    class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-sky-300 hover:bg-slate-800/60 transition-all">
-                    <i data-lucide="message-square" class="w-4 h-4 text-sky-400"></i>
-                    <span>Giao diện Hỏi đáp Sinh viên</span>
+                    class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60 hover:text-white transition-colors">
+                    <i data-lucide="message-square" class="w-4 h-4 text-slate-400"></i>
+                    <span>Trang tra cứu học vụ</span>
                 </a>
             </div>
         </nav>
 
-        <!-- Footer Sidebar: Thông tin Cán bộ Quản trị -->
+        <!-- Footer sidebar: Thông tin cán bộ quản trị -->
         <div class="p-3 border-t border-slate-800 bg-slate-950/60">
             <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-800/60">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -137,11 +110,11 @@
                         QT
                     </div>
                     <div class="min-w-0">
-                        <p id="admin-fullname" class="text-sm font-semibold text-white truncate">Phòng Đào Tạo TVU</p>
-                        <p class="text-[11px] text-emerald-400 truncate">● Quyền Quản trị viên</p>
+                        <p id="admin-fullname" class="text-sm font-semibold text-white truncate">Phòng Đào tạo</p>
+                        <p class="text-[11px] text-slate-400 truncate">Quản trị viên</p>
                     </div>
                 </div>
-                <button onclick="window.location.href='../index.html'" title="Đăng xuất"
+                <button type="button" id="btn-admin-logout" title="Đăng xuất"
                     class="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-700/60 rounded-lg transition-colors shrink-0">
                     <i data-lucide="log-out" class="w-5 h-5"></i>
                 </button>
@@ -149,233 +122,183 @@
         </div>
     </aside>
 
-    <!-- CỘT 2: KHU VỰC NỘI DUNG QUẢN TRỊ CHÍNH (MAIN WORKSPACE)               -->
+    <!-- Cột 2: Khu vực nội dung quản trị chính -->
     <main class="flex-1 flex flex-col h-full min-w-0 bg-slate-50">
 
-        <!-- Top Header Bar -->
+        <!-- Thanh tiêu đề trên cùng -->
         <header
             class="h-16 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between shrink-0 gap-4">
             <div class="flex items-center gap-3 min-w-0">
-                <button onclick="toggleAdminSidebar()"
+                <button type="button" data-action="toggle-admin-sidebar"
                     class="lg:hidden p-2 -ml-2 text-slate-600 hover:bg-slate-100 rounded-lg">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
                 <div>
                     <h1 id="admin-page-title" class="font-bold text-slate-800 text-base sm:text-lg truncate">
-                        Thống kê Chủ đề & Nhu cầu Tra cứu của Sinh viên
+                        Thống kê chủ đề tra cứu
                     </h1>
                 </div>
             </div>
 
-            <!-- Bộ lọc thời gian & Khóa học -->
             <div id="analytics-filters" class="flex items-center gap-2 shrink-0">
-                <select id="filter-cohort" onchange="refreshAnalyticsView()"
-                    class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-tvuBlue">
-                    <option value="ALL">Tất cả Khóa (K21–K25)</option>
-                    <option value="K23">Khóa K23</option>
+                <select id="filter-cohort"
+                    class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700 focus:outline-none focus:border-tvuBlue">
+                    <option value="ALL">Tất cả các khóa</option>
+                    <option value="K25">Khóa K25</option>
                     <option value="K24">Khóa K24</option>
+                    <option value="K23">Khóa K23</option>
                     <option value="K22">Khóa K22</option>
                     <option value="K21">Khóa K21</option>
                 </select>
 
-                <select id="filter-period" onchange="refreshAnalyticsView()"
-                    class="px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50/60 text-xs font-semibold text-emerald-800 focus:outline-none focus:border-tvuGreen">
+                <select id="filter-period"
+                    class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700 focus:outline-none focus:border-tvuBlue">
                     <option value="30d">30 ngày gần nhất</option>
-                    <option value="7d">7 ngày qua</option>
-                    <option value="semester">Học kỳ I (2026–2027)</option>
+                    <option value="7d">7 ngày gần nhất</option>
+                    <option value="semester">Toàn bộ thời gian</option>
                 </select>
             </div>
         </header>
 
-        <!-- Vùng Cuộn Nội dung Chính -->
+        <!-- Vùng cuộn nội dung chính -->
         <div class="flex-1 overflow-y-auto p-4 lg:p-8">
             <div class="max-w-7xl mx-auto space-y-6">
 
-                <!-- ========================================================= -->
-                <!-- TAB 1: THỐNG KÊ CHỦ ĐỀ ĐƯỢC HỎI NHIỀU NHẤT (ANALYTICS)    -->
-                <!-- ========================================================= -->
+                <!-- Tab 1: Thống kê chủ đề được hỏi nhiều nhất -->
                 <section id="section-analytics" class="space-y-6">
 
-                    <!-- Hàng 1: 4 Thẻ Chỉ số KPI Chiến lược & Vận hành RAG -->
+                    <!-- Hàng 1: 4 thẻ số liệu tổng hợp -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                        <!-- KPI 1: Tổng câu hỏi đã tiếp nhận -->
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tổng câu hỏi
-                                    đã nhận</span>
+                                <span class="text-sm font-medium text-slate-500">Tổng lượt hỏi</span>
                                 <span
-                                    class="w-8 h-8 rounded-xl bg-blue-50 text-tvuBlue flex items-center justify-center">
-                                    <i data-lucide="message-square" class="w-4 h-4 text-tvuBlue"></i>
+                                    class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+                                    <i data-lucide="message-square" class="w-4 h-4"></i>
                                 </span>
                             </div>
-                            <div class="mt-3 flex items-baseline gap-2">
-                                <span id="kpi-total-queries" class="text-2xl font-bold text-slate-900">0</span>
-                                <span
-                                    class="text-xs font-semibold text-tvuGreen bg-emerald-50 px-2 py-0.5 rounded-full">+100%</span>
+                            <div class="mt-2.5">
+                                <span id="kpi-total-queries"
+                                    class="text-3xl font-bold text-slate-900 tabular-nums">0</span>
                             </div>
-                            <p class="text-xs text-slate-500 mt-1">Từ <strong id="kpi-active-students"
-                                    class="text-slate-700">0</strong> sinh viên hoạt động</p>
+                            <p class="text-[13px] text-slate-500 mt-1.5"><strong id="kpi-active-students"
+                                    class="text-slate-700 tabular-nums">0</strong> tài khoản</p>
                         </div>
 
-                        <!-- KPI 2: Kho Văn bản Quy chế -->
-                        <div onclick="switchAdminTab('documents')"
-                            class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-tvuBlue/40 hover:shadow-sm cursor-pointer transition-all">
+                        <div data-switch-tab="documents"
+                            class="bg-white p-5 rounded-xl border border-slate-200 hover:border-tvuBlue cursor-pointer transition-colors">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kho Văn bản
-                                    Quy chế</span>
+                                <span class="text-sm font-medium text-slate-500">Văn bản quy chế</span>
                                 <span
-                                    class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                                    <i data-lucide="book-open" class="w-4 h-4 text-indigo-600"></i>
+                                    class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+                                    <i data-lucide="book-open" class="w-4 h-4"></i>
                                 </span>
                             </div>
-                            <div class="mt-3 flex items-baseline gap-2">
-                                <span id="kpi-total-docs" class="text-2xl font-bold text-slate-900">0</span>
-                                <span
-                                    class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">Văn
-                                    bản</span>
+                            <div class="mt-2.5">
+                                <span id="kpi-total-docs"
+                                    class="text-3xl font-bold text-slate-900 tabular-nums">0</span>
                             </div>
-                            <p class="text-xs text-slate-500 mt-1"><strong id="kpi-total-chunks"
-                                    class="text-slate-700">0 chunks</strong> đã nhúng Vector FAISS</p>
+                            <p class="text-[13px] text-slate-500 mt-1.5"><strong id="kpi-total-chunks"
+                                    class="text-slate-700 tabular-nums">0 đoạn</strong> văn bản</p>
                         </div>
 
-                        <!-- KPI 3: Tốc độ phản hồi AI & Trạng thái -->
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tốc độ phản
-                                    hồi AI</span>
+                                <span class="text-sm font-medium text-slate-500">Chủ đề nhiều nhất</span>
                                 <span
-                                    class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                                    <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
+                                    class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-4 h-4"></i>
                                 </span>
                             </div>
-                            <div class="mt-3 flex items-baseline gap-2">
-                                <span id="kpi-ai-speed" class="text-2xl font-bold text-slate-900">~1.2s</span>
-                                <span
-                                    class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Online
-                                </span>
+                            <div class="mt-2.5">
+                                <span id="kpi-top-topic-name"
+                                    class="block text-xl font-bold text-slate-900 truncate leading-snug">Chưa có</span>
                             </div>
+                            <p class="text-[13px] text-slate-500 mt-1.5"><strong id="kpi-top-topic-count"
+                                    class="text-slate-700 tabular-nums">0</strong> lượt (<span
+                                    id="kpi-top-topic-percent"
+                                    class="font-semibold text-tvuBlue tabular-nums">0%</span>)</p>
                         </div>
 
-                        <!-- KPI 4: Lỗ hổng Tri thức cần nạp -->
-                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Lỗ hổng Tri
-                                    thức cần nạp</span>
+                                <span class="text-sm font-medium text-slate-500">Câu hỏi thiếu nguồn</span>
                                 <span
-                                    class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                    class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
                                     <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
                                 </span>
                             </div>
-                            <div class="mt-3 flex items-baseline gap-2">
-                                <span id="kpi-knowledge-gaps" class="text-2xl font-bold text-amber-600">0</span>
+                            <div class="mt-2.5">
+                                <span id="kpi-knowledge-gaps"
+                                    class="text-3xl font-bold text-slate-900 tabular-nums">0</span>
                             </div>
-                            <p class="text-xs text-slate-500 mt-1">Câu hỏi chưa tìm thấy quy chế trích dẫn</p>
+                            <p class="text-[13px] text-slate-500 mt-1.5">Cần bổ sung PDF</p>
                         </div>
                     </div>
 
-                    <!-- Hàng 2: Biểu đồ Phân bố Chủ đề & Tỷ trọng Khóa học -->
+                    <!-- Hàng 2: Biểu đồ phân bố chủ đề và danh sách câu hỏi chưa có tài liệu -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-                        <!-- Biểu đồ Cột ngang xếp hạng Chủ đề (7 cột) -->
-                        <div
-                            class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col justify-between">
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                                <div>
-                                    <h2 class="font-bold text-slate-800 text-base">Xếp hạng Chủ đề Quy chế được hỏi
-                                        nhiều nhất</h2>
-                                    <p class="text-xs text-slate-500">Bấm vào từng chủ đề bên dưới để xem danh sách câu
-                                        hỏi cụ thể của sinh viên</p>
-                                </div>
-                                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-tvuBlue text-xs font-semibold">
-                                    Tổng: 5 nhóm chủ đề
-                                </span>
+                        <div class="lg:col-span-7 bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+                            <div class="pb-3 mb-3 border-b border-slate-100">
+                                <h2 class="font-bold text-slate-800 text-[17px] leading-tight">Phân bố câu hỏi theo chủ
+                                    đề</h2>
                             </div>
 
-                            <!-- Canvas Biểu đồ Chart.js -->
                             <div class="h-64 w-full">
                                 <canvas id="topicBarChart"></canvas>
                             </div>
                         </div>
 
-                        <!-- Cảnh báo Lỗ hổng Tri thức (Knowledge Gaps Alert - 5 cột) -->
-                        <div
-                            class="lg:col-span-5 bg-white p-6 rounded-2xl border-l-4 border-l-amber-500 border border-slate-200/80 shadow-2xs flex flex-col justify-between">
-                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                                <div class="flex items-center gap-2.5">
-                                    <div
-                                        class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                                        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
-                                    </div>
-                                    <div>
-                                        <h2 class="font-bold text-slate-800 text-base leading-tight">Cảnh báo Lỗ hổng
-                                            Tri thức</h2>
-                                        <p class="text-[11px] text-slate-400">Câu hỏi chưa tìm thấy quy chế để trích dẫn
-                                        </p>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <!-- Danh sách câu hỏi thiếu quy chế (Scroll) -->
-                            <div id="knowledge-gaps-list" class="my-3 space-y-2.5 max-h-60 overflow-y-auto pr-1">
-                                <div class="p-6 text-center text-xs text-slate-400">Đang phân tích lỗ hổng tri thức...
-                                </div>
-                            </div>
-
-                            <div
-                                class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                                <button onclick="switchAdminTab('documents')"
-                                    class="font-semibold text-tvuBlue hover:underline flex items-center gap-1">
-                                    <span>Nạp PDF ngay</span>
-                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        <div class="lg:col-span-5 bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+                            <div class="flex items-center justify-between gap-3 pb-3 mb-2 border-b border-slate-100">
+                                <h2 class="font-bold text-slate-800 text-[17px] leading-tight">Câu hỏi thiếu tài liệu
+                                </h2>
+                                <button type="button" data-switch-tab="documents" data-open-upload="true"
+                                    class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-[13px] font-medium text-slate-700 shrink-0 transition-colors">
+                                    Tải lên PDF
                                 </button>
+                            </div>
+
+                            <div id="knowledge-gaps-list" class="flex-1 overflow-y-auto max-h-64 pr-3">
+                                <div class="py-8 text-center text-sm text-slate-400">Đang tải danh sách câu hỏi...</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Hàng 3: Bảng Tương tác Chi tiết Chủ đề & Top Câu hỏi Cụ thể -->
+                    <!-- Hàng 3: Bảng chi tiết chủ đề và câu hỏi tiêu biểu -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-                        <!-- Danh sách chọn Chủ đề (5 cột) -->
-                        <div
-                            class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
-                            <div class="flex items-center justify-between">
-                                <h3 class="font-bold text-slate-800 text-base">Chọn Chủ đề để xem chi tiết</h3>
-                                <span class="text-xs text-slate-400">Click để lọc</span>
+                        <div class="lg:col-span-5 bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
+                            <div class="pb-3 mb-3 border-b border-slate-100">
+                                <h3 class="font-bold text-slate-800 text-[17px] leading-tight">Danh sách chủ đề</h3>
                             </div>
-                            <div id="topic-selector-list" class="space-y-2.5">
-                                <!-- Render tự động bằng JS -->
-                            </div>
+                            <div id="topic-selector-list" class="space-y-2.5"></div>
                         </div>
 
-                        <!-- Bảng Top Câu hỏi phổ biến nhất trong Chủ đề đang chọn (7 cột) -->
-                        <div
-                            class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col">
+                        <div class="lg:col-span-7 bg-white p-6 rounded-xl border border-slate-200 flex flex-col">
                             <div
-                                class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-tvuBlue">Câu hỏi
-                                        phổ biến trong chủ đề</span>
-                                    <h3 id="selected-topic-heading" class="font-bold text-slate-900 text-base mt-0.5">
-                                        1. Đăng ký học phần, Học lại & Cải thiện điểm
-                                    </h3>
-                                </div>
+                                class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+                                <h3 id="selected-topic-heading"
+                                    class="font-bold text-slate-800 text-[17px] leading-tight">
+                                    1. Đăng ký học phần, học lại và cải thiện điểm
+                                </h3>
+                                <span id="selected-topic-badge"
+                                    class="px-2.5 py-1 rounded bg-slate-100 text-slate-600 text-[13px] font-medium shrink-0 tabular-nums">
+                                    0 câu hỏi, 0 lượt
+                                </span>
                             </div>
 
-                            <div class="overflow-x-auto mt-3 flex-1">
+                            <div class="overflow-x-auto overflow-y-auto max-h-[380px] flex-1 pr-3">
                                 <table class="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr
-                                            class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                                            <th class="py-2.5 pr-3">Nội dung câu hỏi tiêu biểu</th>
-                                            <th class="py-2.5 px-2 text-center">Số lượt</th>
-                                            <th class="py-2.5 px-2 text-center">Khóa chính</th>
-                                            <th class="py-2.5 pl-2 text-right">Gợi ý Quản trị</th>
+                                    <thead class="sticky top-0 bg-white z-10">
+                                        <tr class="border-b border-slate-200 text-[13px] font-medium text-slate-500">
+                                            <th class="py-2 pr-3 font-medium">Nội dung câu hỏi</th>
+                                            <th class="py-2 pl-3 text-right font-medium w-24 whitespace-nowrap">Số lượt
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody id="trending-questions-tbody" class="divide-y divide-slate-100 text-sm">
-                                        <!-- Render tự động bằng JS -->
                                     </tbody>
                                 </table>
                             </div>
@@ -383,194 +306,135 @@
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- TAB 2: QUẢN LÝ TÀI LIỆU QUY CHẾ & NẠP TRI THỨC (OCR)      -->
-                <!-- ========================================================= -->
-                <section id="section-documents" class="hidden space-y-6">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-                        <!-- Form Upload Văn bản Quy chế Mới (5 cột) -->
-                        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
-                            <h2 class="font-bold text-slate-800 text-base mb-1">Nạp Văn bản Quy chế Mới (PDF)</h2>
-                            <p class="text-xs text-slate-500 mb-4">Hỗ trợ cả PDF văn bản gốc và PDF scan (tự động chạy
-                                Hybrid OCR + Gemini Embedding).</p>
-
-                            <form id="upload-doc-form" class="space-y-4">
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Mã văn bản (Code)
-                                            *</label>
-                                        <input type="text" id="doc-code" required placeholder="VD: QC_HOC_VU"
-                                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Danh mục
-                                            *</label>
-                                        <select id="doc-category"
-                                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
-                                            <option value="HOC_VU">Học vụ & Đào tạo</option>
-                                            <option value="THI">Thi & Khảo thí</option>
-                                            <option value="REN_LUAN">Điểm rèn luyện</option>
-                                            <option value="HOC_PHI">Học phí & Học bổng</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Số hiệu Quyết định
-                                        *</label>
-                                    <input type="text" id="doc-decision" required placeholder="Ví dụ: 9101/QĐ-ĐHTV"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tên văn bản quy chế
-                                        *</label>
-                                    <input type="text" id="doc-title" required
-                                        placeholder="Quy chế đào tạo trình độ đại học..."
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
-                                </div>
-
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Ngày hiệu lực
-                                            *</label>
-                                        <input type="date" id="doc-effective-date" required
-                                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-tvuGreen mb-1">Áp dụng cho Khóa
-                                            *</label>
-                                        <select id="doc-khoa"
-                                            class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/50 text-sm font-medium focus:outline-none focus:border-tvuGreen">
-                                            <option value="ALL">Tất cả các khóa (ALL)</option>
-                                            <option value="K23,K24,K25">K23, K24, K25</option>
-                                            <option value="K21,K22">K21, K22</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Chọn file PDF Quy chế
-                                        *</label>
-                                    <input type="file" id="doc-file" accept=".pdf" required
-                                        class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-tvuBlue hover:file:bg-blue-100 border border-dashed border-slate-300 rounded-xl p-2">
-                                </div>
-
-                                <button type="submit" id="btn-upload-submit"
-                                    class="w-full bg-tvuBlue hover:bg-tvuBlueDark text-white font-semibold py-3 rounded-xl shadow-sm transition-all text-sm flex items-center justify-center gap-2">
-                                    <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-                                    <span>Bắt đầu OCR & Nhúng Vector FAISS</span>
+                <!-- Tab 2: Quản lý tài liệu quy chế và lập chỉ mục -->
+                <section id="section-documents" class="hidden">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <h2 class="font-bold text-slate-800 text-[17px] leading-tight">Danh sách văn bản quy chế
+                                </h2>
+                                <span id="documents-count-label"
+                                    class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[13px] font-medium tabular-nums">0</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                                <input type="text" id="documents-search-input"
+                                    placeholder="Tìm số quyết định, tên hoặc khóa..."
+                                    class="w-full sm:w-72 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:border-tvuBlue">
+                                <button type="button" id="btn-open-upload-modal"
+                                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-tvuBlue hover:bg-tvuBlueDark text-white text-sm font-medium transition-colors shrink-0">
+                                    <i data-lucide="upload" class="w-4 h-4"></i>
+                                    <span>Tải lên văn bản</span>
                                 </button>
-                            </form>
+                            </div>
                         </div>
 
-                        <!-- Cửa sổ Terminal Log & Danh sách Văn bản (7 cột) -->
-                        <div class="lg:col-span-7 space-y-6">
-                            <!-- Terminal Log -->
-                            <div
-                                class="bg-slate-900 text-slate-200 p-4 rounded-2xl border border-slate-800 font-mono text-xs">
-                                <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
-                                    <span class="flex items-center gap-1.5 text-emerald-400 font-semibold">
-                                        <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-                                        Ingestion Engine Console (pypdfium2 + Tesseract + Gemini)
-                                    </span>
-                                    <span id="faiss-status-badge" class="text-slate-500">FAISS Index: Ready</span>
-                                </div>
-                                <div id="ingestion-terminal"
-                                    class="space-y-1 h-32 overflow-y-auto text-[11px] leading-relaxed">
-                                    <p class="text-slate-400">Sẵn sàng tiếp nhận tài liệu PDF quy chế mới...
-                                    </p>
-                                    <p class="text-emerald-400">[OK] Đã tải chỉ mục vector hiện tại: 29 trang / 142
-                                        chunks từ Supabase.</p>
-                                </div>
-                            </div>
+                        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead
+                                    class="bg-slate-50 border-b border-slate-200 text-[13px] font-medium text-slate-600">
+                                    <tr>
+                                        <th class="py-3 pl-4 pr-3 font-medium whitespace-nowrap w-40">Số quyết định</th>
+                                        <th class="py-3 px-3 font-medium">Tên văn bản</th>
+                                        <th class="py-3 px-3 font-medium whitespace-nowrap w-32">Ngày hiệu lực</th>
+                                        <th class="py-3 px-3 font-medium whitespace-nowrap w-24">Khóa</th>
+                                        <th class="py-3 px-3 text-center font-medium whitespace-nowrap w-24">Số đoạn
+                                        </th>
+                                        <th class="py-3 px-3 font-medium whitespace-nowrap w-44">Trạng thái</th>
+                                        <th class="py-3 pl-3 pr-4 text-right font-medium whitespace-nowrap w-24">Thao
+                                            tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="documents-tbody" class="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td colspan="7" class="py-8 text-center text-sm text-slate-400">
+                                            Đang tải danh sách văn bản...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
 
-                            <!-- Bảng Danh sách Phiên bản Văn bản -->
-                            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
-                                <h3 class="font-bold text-slate-800 text-base mb-3">Danh sách Văn bản Quy chế đang lưu
-                                    trữ</h3>
-                                <div class="overflow-x-auto">
-                                    <table class="w-full text-left border-collapse text-sm">
-                                        <thead>
-                                            <tr
-                                                class="border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-400">
-                                                <th class="py-2.5">Số Quyết định</th>
-                                                <th class="py-2.5">Tên văn bản</th>
-                                                <th class="py-2.5">Khóa</th>
-                                                <th class="py-2.5">Trạng thái</th>
-                                                <th class="py-2.5 text-right">Thao tác</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="documents-tbody" class="divide-y divide-slate-100">
-                                            <tr>
-                                                <td class="py-3 font-bold text-tvuBlue">9101/QĐ-ĐHTV</td>
-                                                <td class="py-3 text-slate-700">Quy chế đào tạo trình độ đại học (29
-                                                    trang)</td>
-                                                <td class="py-3"><span
-                                                        class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-semibold">ALL</span>
-                                                </td>
-                                                <td class="py-3"><span
-                                                        class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-xs font-bold">ACTIVE</span>
-                                                </td>
-                                                <td class="py-3 text-right">
-                                                    <button onclick="switchAdminTab('chunks')"
-                                                        class="text-xs font-semibold text-tvuBlue hover:underline">Xem
-                                                        Chunks</button>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
+                <!-- Tab 3: Kiểm tra các đoạn văn bản đã trích xuất -->
+                <section id="section-chunks" class="hidden space-y-4">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                            <div>
+                                <h2 id="chunks-inspector-title" class="font-bold text-slate-800 text-base">Danh sách
+                                    đoạn văn bản đã trích xuất</h2>
+                                <p class="text-xs text-slate-500">Kiểm tra nội dung văn bản sau bước trích xuất và nhận
+                                    dạng chữ tiếng Việt</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-600 text-xs font-medium">
+                                gemini-embedding-001
+                            </span>
+                        </div>
+
+                        <div class="mt-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                            <div class="flex-1 min-w-0">
+                                <select id="chunks-doc-select"
+                                    class="w-full px-3 py-2 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-tvuBlue/20 focus:border-tvuBlue">
+                                    <option value="">Đang tải danh sách văn bản...</option>
+                                </select>
+                            </div>
+                            <div class="w-full sm:w-72 relative">
+                                <input id="chunks-search-input" type="text"
+                                    placeholder="Tìm theo từ khóa hoặc số trang..."
+                                    class="w-full px-3 py-2 text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-tvuBlue/20 focus:border-tvuBlue">
+                            </div>
+                        </div>
+
+                        <div id="chunks-grid" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="col-span-full py-8 text-center text-xs text-slate-400">
+                                Chọn một văn bản quy chế để xem chi tiết các đoạn phân mảnh và mã chỉ mục vector.
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- ========================================================= -->
-                <!-- TAB 3: KIỂM TRA VECTOR CHUNKS (FAISS INSPECTOR)           -->
-                <!-- ========================================================= -->
-                <section id="section-chunks" class="hidden space-y-4">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
-                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                            <div>
-                                <h2 id="chunks-inspector-title" class="font-bold text-slate-800 text-base">Dữ liệu
-                                    Chunks đã trích xuất & Nhúng
-                                    Vector</h2>
-                                <p class="text-xs text-slate-500">Hiển thị nội dung văn bản sau bước Hybrid OCR để kiểm
-                                    tra chất lượng đầu vào cho RAG</p>
+                <!-- Tab 4: Quản lý người dùng và phân quyền -->
+                <section id="section-users" class="hidden">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <h2 class="font-bold text-slate-800 text-[17px] leading-tight">Danh sách người dùng</h2>
+                                <span id="users-count-label"
+                                    class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[13px] font-medium tabular-nums">0</span>
                             </div>
-                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-                                Model: models/text-embedding-004
-                            </span>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                                <select id="users-role-filter"
+                                    class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700 focus:outline-none focus:border-tvuBlue">
+                                    <option value="ALL">Tất cả vai trò</option>
+                                    <option value="STUDENT">Sinh viên</option>
+                                    <option value="LECTURER">Giảng viên</option>
+                                    <option value="ADMIN">Quản trị viên</option>
+                                </select>
+                                <input type="text" id="users-search-input"
+                                    placeholder="Tìm họ tên, email, MSSV hoặc khóa..."
+                                    class="w-full sm:w-72 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:border-tvuBlue">
+                            </div>
                         </div>
 
-                        <div id="chunks-grid" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="font-bold text-tvuBlue">Chunk #014 • Trang 14</span>
-                                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">QĐ
-                                        9101/QĐ-ĐHTV</span>
-                                </div>
-                                <p class="text-xs text-slate-700 leading-relaxed">
-                                    "Điều 25. Đăng ký học lại và học cải thiện điểm: Sinh viên có học phần bị điểm F
-                                    phải đăng ký học lại học phần đó ở các học kỳ tiếp theo cho đến khi đạt điểm từ D
-                                    trở lên..."
-                                </p>
-                            </div>
-
-                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="font-bold text-tvuBlue">Chunk #022 • Trang 21</span>
-                                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">QĐ
-                                        9101/QĐ-ĐHTV</span>
-                                </div>
-                                <p class="text-xs text-slate-700 leading-relaxed">
-                                    "Điều 34. Điều kiện xét công nhận tốt nghiệp: Tích lũy đủ số tín chỉ quy định của
-                                    chương trình đào tạo; điểm trung bình chung tích lũy toàn khóa đạt từ 2.00 trở lên
-                                    theo thang điểm 4..."
-                                </p>
-                            </div>
+                        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead class="bg-slate-50 border-b border-slate-200 text-[13px] font-medium text-slate-600">
+                                    <tr>
+                                        <th class="py-3 pl-4 pr-3 font-medium">Người dùng</th>
+                                        <th class="py-3 px-3 font-medium whitespace-nowrap w-32">MSSV</th>
+                                        <th class="py-3 px-3 font-medium whitespace-nowrap w-24">Khóa</th>
+                                        <th class="py-3 px-3 font-medium whitespace-nowrap w-44">Vai trò</th>
+                                        <th class="py-3 pl-3 pr-4 font-medium whitespace-nowrap w-40">Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-tbody" class="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td colspan="5" class="py-8 text-center text-sm text-slate-400">
+                                            Đang tải danh sách người dùng...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </section>
@@ -579,11 +443,141 @@
         </div>
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- SCRIPT XỬ LÝ TƯƠNG TÁC GIAO DIỆN & BIỂU ĐỒ THỐNG KÊ CHỦ ĐỀ            -->
-    <!-- ===================================================================== -->
-    <script src="../js/config.js"></script>
-    <script src="../js/admin.js"></script>
+    <!-- Hộp thoại tải lên văn bản quy chế mới -->
+    <div id="upload-doc-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+        <div
+            class="bg-white rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-lg border border-slate-200 p-6">
+            <div class="flex items-start justify-between gap-3 pb-3 mb-4 border-b border-slate-100">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base">Tải lên văn bản quy chế</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Tệp PDF sẽ được trích xuất văn bản và lập chỉ mục tìm kiếm
+                    </p>
+                </div>
+                <button type="button" data-action="close-upload-modal"
+                    class="text-slate-400 hover:text-slate-600 p-1 rounded" aria-label="Đóng">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form id="upload-doc-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="doc-code" class="block text-xs font-medium text-slate-700 mb-1">Mã văn bản *</label>
+                        <input type="text" id="doc-code" required placeholder="QC_HOC_VU"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
+                    </div>
+                    <div>
+                        <label for="doc-category" class="block text-xs font-medium text-slate-700 mb-1">Danh mục
+                            *</label>
+                        <select id="doc-category"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-tvuBlue">
+                            <option value="HOC_VU">Học vụ và đào tạo</option>
+                            <option value="THI">Thi và khảo thí</option>
+                            <option value="REN_LUYEN">Điểm rèn luyện</option>
+                            <option value="HOC_PHI">Học phí và học bổng</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="doc-decision" class="block text-xs font-medium text-slate-700 mb-1">Số hiệu quyết
+                            định *</label>
+                        <input type="text" id="doc-decision" required placeholder="9101/QĐ-ĐHTV"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
+                    </div>
+                    <div>
+                        <label for="doc-effective-date" class="block text-xs font-medium text-slate-700 mb-1">Ngày hiệu
+                            lực *</label>
+                        <input type="date" id="doc-effective-date" required
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="doc-title" class="block text-xs font-medium text-slate-700 mb-1">Tên văn bản *</label>
+                    <input type="text" id="doc-title" required placeholder="Quy định công tác học vụ dành cho sinh viên"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1.5">Khóa áp dụng *</label>
+                    <div id="doc-khoa-group"
+                        class="grid grid-cols-3 sm:grid-cols-6 gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50">
+                        <label
+                            class="inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer hover:border-tvuBlue transition-colors select-none">
+                            <input type="checkbox" name="doc-khoa" value="ALL" checked class="accent-tvuBlue">
+                            <span>Tất cả</span>
+                        </label>
+                        <label
+                            class="inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer hover:border-tvuBlue transition-colors select-none">
+                            <input type="checkbox" name="doc-khoa" value="K21" class="accent-tvuBlue">
+                            <span>K21</span>
+                        </label>
+                        <label
+                            class="inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer hover:border-tvuBlue transition-colors select-none">
+                            <input type="checkbox" name="doc-khoa" value="K22" class="accent-tvuBlue">
+                            <span>K22</span>
+                        </label>
+                        <label
+                            class="inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer hover:border-tvuBlue transition-colors select-none">
+                            <input type="checkbox" name="doc-khoa" value="K23" class="accent-tvuBlue">
+                            <span>K23</span>
+                        </label>
+                        <label
+                            class="inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer hover:border-tvuBlue transition-colors select-none">
+                            <input type="checkbox" name="doc-khoa" value="K24" class="accent-tvuBlue">
+                            <span>K24</span>
+                        </label>
+                        <label
+                            class="inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer hover:border-tvuBlue transition-colors select-none">
+                            <input type="checkbox" name="doc-khoa" value="K25" class="accent-tvuBlue">
+                            <span>K25</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="doc-file" class="block text-xs font-medium text-slate-700 mb-1">Tệp PDF quy chế
+                        *</label>
+                    <input type="file" id="doc-file" accept=".pdf" required
+                        class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-md file:border file:border-slate-300 file:text-xs file:font-medium file:bg-slate-50 file:text-slate-700 hover:file:bg-slate-100 border border-slate-300 rounded-lg p-1.5">
+                </div>
+
+                <div id="upload-progress-box"
+                    class="hidden rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs pb-1.5 border-b border-slate-200">
+                        <span class="font-medium text-slate-700">Tiến trình xử lý</span>
+                        <span id="faiss-status-badge" class="font-medium text-tvuBlue">Đang xử lý...</span>
+                    </div>
+                    <div id="ingestion-terminal" class="space-y-1 max-h-28 overflow-y-auto text-xs leading-relaxed">
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+                    <button type="button" data-action="close-upload-modal"
+                        class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">
+                        Đóng
+                    </button>
+                    <button type="submit" id="btn-upload-submit"
+                        class="px-4 py-2 rounded-lg bg-tvuBlue hover:bg-tvuBlueDark text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                        <span>Tải lên và lập chỉ mục</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Các mô-đun JavaScript phân hệ quản trị -->
+    <script defer src="../js/config.js"></script>
+    <script defer src="../js/session.js"></script>
+    <script defer src="../js/utils.js"></script>
+    <script defer src="../js/ui-feedback.js"></script>
+    <script defer src="../js/admin-analytics.js"></script>
+    <script defer src="../js/admin-documents.js"></script>
+    <script defer src="../js/admin-chunks.js"></script>
+    <script defer src="../js/admin-users.js"></script>
+    <script defer src="../js/admin.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,16 @@
+.git
+.gitignore
+.vscode
+reports
+docs
+evaluation
+data
+tvuchat-backend/venv
+tvuchat-backend/.venv
+tvuchat-backend/.env
+tvuchat-backend/.env.*
+**/__pycache__
+**/*.py[cod]
+*.tmp
+~$*
+

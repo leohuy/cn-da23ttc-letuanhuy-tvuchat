@@ -1,0 +1,25 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Secrets & local environment
+.env
+*.env.local
+
+# IDE & OS temporary files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Microsoft Office lock / temp / backup files
+~$*
+*.tmp
+~WRL*.tmp
+*_backup.docx
+
+# Generated debug text dumps
+tvuchat-backend/data/extracted_*.txt
+

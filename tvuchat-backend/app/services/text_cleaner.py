@@ -1,16 +1,18 @@
 import re
+import unicodedata
 
 def clean_vietnamese_text(text: str) -> str:
-    """Làm sạch văn bản PDF: sửa lỗi font VNI, loại bỏ ký tự rác và khoảng trắng thừa."""
+    """Làm sạch văn bản PDF: chuẩn hóa Unicode dựng sẵn (NFC), sửa lỗi font VNI và khoảng trắng thừa."""
     if not text:
         return ""
     
-    # Sửa lỗi font VNI phổ biến trong tài liệu quy chế cũ
+    # Đưa toàn bộ văn bản về chuẩn Unicode dựng sẵn (NFC) để tránh phân mảnh dấu tổ hợp (NFD)
+    text = unicodedata.normalize("NFC", text)
+    
+    # Sửa lỗi ký tự VNI cũ (ƣ/Ƣ -> ư/Ư) còn sót sau khi chuẩn hóa NFC
     vni_map = {
-        "ƣ": "ư", "Ƣ": "Ư",
-        "ơ": "ơ", "Ơ": "Ơ",
-        "à": "à", "á": "á", "ả": "ả", "ã": "ã", "ạ": "ạ",
-        "ề": "ề", "ế": "ế", "ể": "ể", "ễ": "ễ", "ệ": "ệ",
+        "ƣ": "ư",
+        "Ƣ": "Ư",
     }
     for old, new in vni_map.items():
         text = text.replace(old, new)

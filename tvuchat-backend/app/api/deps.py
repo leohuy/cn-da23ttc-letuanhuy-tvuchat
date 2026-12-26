@@ -1,3 +1,4 @@
+from typing import Optional
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from jose import jwt, JWTError
@@ -9,6 +10,7 @@ from app.db import models
 
 # Khai báo Endpoint nhận Token cho Swagger UI (Chuẩn OAuth2 Password Form)
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f"{settings.API_V1_STR}/auth/token")
+optional_oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f"{settings.API_V1_STR}/auth/token", auto_error=False)
 
 def get_db():
     db = SessionLocal()
@@ -40,3 +42,13 @@ def get_current_user(
         raise credentials_exception
 
     return user
+
+
+def get_optional_user(
+    token: Optional[str] = Depends(optional_oauth2_scheme),
+    db: Session = Depends(get_db)
+) -> Optional[models.User]:
+    """Trả về None nếu là Khách chưa đăng nhập; nếu có gửi Token thì vẫn xác thực hợp lệ."""
+    if not token:
+        return None
+    return get_current_user(token=token, db=db)

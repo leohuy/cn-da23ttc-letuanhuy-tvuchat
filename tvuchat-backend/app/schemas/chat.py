@@ -1,14 +1,15 @@
 from datetime import datetime
 from typing import List, Optional, Any
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 class CitationSchema(BaseModel):
+    version_id: Optional[int] = None
     page_number: int
     decision_number: str
     doc_title: str
 
 class ChatMessageRequest(BaseModel):
-    message: str
+    message: str = Field(..., min_length=1, max_length=2000)
     conversation_id: Optional[str] = None
     # khoa_tuyen_sinh giờ là tùy chọn
     khoa_tuyen_sinh: Optional[str] = None
