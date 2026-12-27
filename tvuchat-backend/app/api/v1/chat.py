@@ -2,11 +2,12 @@ import os
 import uuid
 import json
 from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import StreamingResponse, FileResponse
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db, get_current_user, get_optional_user
+from app.core.rate_limiter import enforce_chat_rate_limit
 from app.db import models
 from app.db.session import SessionLocal
 from app.schemas.chat import (
@@ -15,7 +16,11 @@ from app.schemas.chat import (
     ConversationResponse, 
     MessageDetailResponse
 )
-from app.services.gemini_service import generate_rag_response, generate_rag_response_stream
+from app.services.gemini_service import (
+    generate_rag_response,
+    generate_rag_response_stream,
+    get_cached_rag_response,
+)
 from app.services.topic_service import classify_academic_topic
 
 router = APIRouter()
@@ -43,6 +48,7 @@ def _load_recent_chat_history(db: Session, conversation_id: str, limit: int = 4)
 @router.post("/send-message", response_model=ChatMessageResponse)
 def send_message(
     payload: ChatMessageRequest,
+    request: Request,
     db: Session = Depends(get_db),
     current_user: Optional[models.User] = Depends(get_optional_user)
 ):
@@ -52,6 +58,8 @@ def send_message(
 
     # Chế độ Khách (Guest): hỏi đáp quy chế chung (ALL), không lưu lịch sử
     if current_user is None:
+        is_cached = get_cached_rag_response(clean_msg, "ALL", None) is not None
+        enforce_chat_rate_limit(request, user_id=None, user_role=None, is_cache_hit=is_cached)
         answer, citations = generate_rag_response(
             query=clean_msg,
             khoa="ALL",
@@ -66,6 +74,7 @@ def send_message(
     # Lấy thông tin Hồ sơ sinh viên từ token
     profile = current_user.profile
     khoa_sinh_vien = profile.khoa_tuyen_sinh if profile else "ALL"
+    target_khoa = payload.khoa_tuyen_sinh or khoa_sinh_vien
 
     conversation_id = payload.conversation_id
     chat_history = []
@@ -77,6 +86,12 @@ def send_message(
             models.Conversation.id == conversation_id,
             models.Conversation.user_id == current_user.id  # Kiểm tra đúng chủ sở hữu
         ).first()
+
+    if existing_conv:
+        chat_history = _load_recent_chat_history(db, conversation_id, limit=4)
+
+    is_cached = get_cached_rag_response(clean_msg, target_khoa, chat_history) is not None
+    enforce_chat_rate_limit(request, user_id=current_user.id, user_role=current_user.role, is_cache_hit=is_cached)
 
     # Tạo conversation mới gắn liền với user_id của sinh viên
     if not existing_conv:
@@ -90,8 +105,6 @@ def send_message(
         )
         db.add(conv)
         db.commit()
-    else:
-        chat_history = _load_recent_chat_history(db, conversation_id, limit=4)
 
     # Lưu câu hỏi USER
     user_msg = models.Message(
@@ -105,7 +118,7 @@ def send_message(
     # Chạy RAG Core với Khóa tuyển sinh & lịch sử hội thoại gần nhất
     answer, citations = generate_rag_response(
         query=clean_msg,
-        khoa=payload.khoa_tuyen_sinh or khoa_sinh_vien,
+        khoa=target_khoa,
         db=db,
         chat_history=chat_history
     )
@@ -201,6 +214,7 @@ def delete_conversation(
 @router.post("/send-message-stream")
 def send_message_stream(
     payload: ChatMessageRequest,
+    request: Request,
     db: Session = Depends(get_db),
     current_user: Optional[models.User] = Depends(get_optional_user)
 ):
@@ -212,20 +226,29 @@ def send_message_stream(
     chat_history = []
 
     if is_guest:
-        khoa_sinh_vien = "ALL"
+        target_khoa = "ALL"
         conversation_id = None
+        is_cached = get_cached_rag_response(clean_msg, target_khoa, None) is not None
+        enforce_chat_rate_limit(request, user_id=None, user_role=None, is_cache_hit=is_cached)
     else:
         profile = current_user.profile
         khoa_sinh_vien = profile.khoa_tuyen_sinh if profile else "ALL"
+        target_khoa = payload.khoa_tuyen_sinh or khoa_sinh_vien
         conversation_id = payload.conversation_id
 
-        # 1. Kiểm tra / Tạo mới cuộc trò chuyện
+        # 1. Kiểm tra hội thoại hiện có trước khi áp giới hạn tần suất (chưa ghi DB nếu bị chặn)
         existing_conv = None
         if conversation_id and conversation_id.strip() and conversation_id != "string":
             existing_conv = db.query(models.Conversation).filter(
                 models.Conversation.id == conversation_id,
                 models.Conversation.user_id == current_user.id
             ).first()
+
+        if existing_conv:
+            chat_history = _load_recent_chat_history(db, conversation_id, limit=4)
+
+        is_cached = get_cached_rag_response(clean_msg, target_khoa, chat_history) is not None
+        enforce_chat_rate_limit(request, user_id=current_user.id, user_role=current_user.role, is_cache_hit=is_cached)
 
         if not existing_conv:
             conversation_id = str(uuid.uuid4())
@@ -238,8 +261,6 @@ def send_message_stream(
             )
             db.add(conv)
             db.commit()
-        else:
-            chat_history = _load_recent_chat_history(db, conversation_id, limit=4)
 
         # 2. Lưu câu hỏi USER vào CSDL
         user_msg = models.Message(
@@ -249,8 +270,6 @@ def send_message_stream(
         )
         db.add(user_msg)
         db.commit()
-
-    target_khoa = "ALL" if is_guest else (payload.khoa_tuyen_sinh or khoa_sinh_vien)
 
     # 3. Định nghĩa Generator đóng gói chuẩn định dạng SSE
     def sse_event_generator():

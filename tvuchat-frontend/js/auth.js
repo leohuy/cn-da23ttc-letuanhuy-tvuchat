@@ -74,6 +74,10 @@
         const accountTypeEl = document.querySelector('input[name="reg-account-type"]:checked');
         const accountType = accountTypeEl ? accountTypeEl.value : "STUDENT";
         const email = document.getElementById("reg-email").value.trim().toLowerCase();
+        const passwordEl = document.getElementById("reg-password");
+        const confirmPasswordEl = document.getElementById("reg-password-confirm");
+        const password = passwordEl ? passwordEl.value : "";
+        const confirmPassword = confirmPasswordEl ? confirmPasswordEl.value : "";
 
         if (accountType === "LECTURER" && !email.endsWith("@tvu.edu.vn")) {
             TVU.ui.showToast("Tài khoản Giảng viên bắt buộc dùng email @tvu.edu.vn.", "error");
@@ -83,6 +87,21 @@
         if (accountType === "STUDENT" && !email.endsWith("@st.tvu.edu.vn")) {
             TVU.ui.showToast("Tài khoản Sinh viên bắt buộc dùng email @st.tvu.edu.vn.", "error");
             document.getElementById("reg-email").focus();
+            return;
+        }
+
+        if (password.length < 6) {
+            TVU.ui.showToast("Mật khẩu phải có ít nhất 6 ký tự.", "error");
+            if (passwordEl) passwordEl.focus();
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            TVU.ui.showToast("Mật khẩu nhập lại không khớp. Vui lòng kiểm tra lại.", "error");
+            if (confirmPasswordEl) {
+                confirmPasswordEl.classList.add("border-red-500");
+                confirmPasswordEl.focus();
+            }
             return;
         }
 
@@ -204,6 +223,13 @@
 
         const registerForm = document.getElementById("register-form");
         if (registerForm) registerForm.addEventListener("submit", handleRegisterSubmit);
+
+        const confirmPasswordEl = document.getElementById("reg-password-confirm");
+        if (confirmPasswordEl) {
+            confirmPasswordEl.addEventListener("input", () => {
+                confirmPasswordEl.classList.remove("border-red-500");
+            });
+        }
 
         const loginForm = document.getElementById("login-form");
         if (loginForm) loginForm.addEventListener("submit", handleLoginSubmit);

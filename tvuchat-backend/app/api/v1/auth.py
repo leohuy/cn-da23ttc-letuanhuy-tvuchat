@@ -1,12 +1,13 @@
 import re
 import uuid
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db, get_current_user
+from app.core.rate_limiter import check_register_rate_limit, record_register_success
 from app.db import models
 from app.core.security import get_password_hash, verify_password, create_access_token
 from app.schemas.auth import RegisterRequest, LoginRequest, TokenResponse, UserProfileResponse
@@ -71,11 +72,13 @@ def authenticate_user(identifier: str, password: str, db: Session) -> TokenRespo
 @router.post("/register", response_model=UserProfileResponse, status_code=status.HTTP_201_CREATED)
 def register_student(
     payload: RegisterRequest,
+    request: Request,
     db: Session = Depends(get_db)
 ):
     """
     Đăng ký tài khoản mới cho Sinh viên (@st.tvu.edu.vn) hoặc Giảng viên (@tvu.edu.vn).
     """
+    check_register_rate_limit(request)
     email = payload.email.strip().lower()
     account_type = (payload.account_type or "STUDENT").strip().upper()
     full_name = payload.full_name.strip()
@@ -179,6 +182,8 @@ def register_student(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Không thể hoàn tất đăng ký (Email/MSSV đã tồn tại hoặc ràng buộc vai trò chưa đồng bộ)."
         )
+
+    record_register_success(request)
 
     return UserProfileResponse(
         user_id=new_user.id,

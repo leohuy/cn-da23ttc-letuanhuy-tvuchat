@@ -16,6 +16,7 @@ from app.api.deps import get_db, get_current_user
 from app.db import models
 from app.services.pdf_parser import extract_and_chunk_pdf
 from app.services.vector_store import vector_service
+from app.services.gemini_service import invalidate_rag_cache
 from app.services.topic_service import TOPIC_DEFINITIONS, classify_academic_topic
 
 router = APIRouter()
@@ -226,6 +227,7 @@ def upload_document(
         db.add_all(db_chunks)
         db.commit()
         invalidate_analytics_cache()
+        invalidate_rag_cache()
 
         return {
             "status": "success",
@@ -324,6 +326,7 @@ def update_document_status(
 
     updated_vectors = vector_service.update_version_status(version_id, new_status)
     invalidate_analytics_cache()
+    invalidate_rag_cache()
 
     status_label = "Đang hiệu lực" if new_status == "PUBLISHED" else "Hết hiệu lực"
     return {
@@ -377,6 +380,7 @@ def delete_document(
         # 4. Đồng bộ xóa vector khỏi FAISS Index & metadata.pkl
         removed_vectors = vector_service.remove_version(version_id)
         invalidate_analytics_cache()
+        invalidate_rag_cache()
 
         # 5. Xóa file PDF vật lý trên đĩa (kiểm tra path containment trong data/pdfs)
         if file_path:

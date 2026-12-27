@@ -15,6 +15,8 @@ class Settings:
     PROJECT_NAME: str = "TVUCHAT API"
     API_V1_STR: str = "/api/v1"
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
+    GEMINI_PRIMARY_MODEL: str = os.getenv("GEMINI_PRIMARY_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+    GEMINI_FALLBACK_MODEL: str = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.1-flash-lite").strip()
     DATABASE_URL: str = _normalize_database_url(os.getenv("DATABASE_URL", ""))
     
     # Cấu hình JWT Authentication

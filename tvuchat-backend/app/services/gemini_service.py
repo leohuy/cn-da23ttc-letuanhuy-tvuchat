@@ -1,4 +1,7 @@
 import re
+import time
+import threading
+from collections import OrderedDict
 from typing import List, Dict, Any, Tuple, Optional
 import google.generativeai as genai
 from sqlalchemy.orm import Session
@@ -9,8 +12,84 @@ from app.db import models
 
 genai.configure(api_key=settings.GEMINI_API_KEY)
 
-# Sử dụng model Gemini thế hệ ổn định của Google
-GEMINI_TEXT_MODEL = "gemini-3.5-flash-lite"
+# Model chính và model dự phòng tự động khi chạm ngưỡng 429 Free Tier (cấu hình được qua biến môi trường)
+GEMINI_TEXT_MODEL = settings.GEMINI_PRIMARY_MODEL
+GEMINI_TEXT_MODELS = tuple(
+    dict.fromkeys(m for m in (settings.GEMINI_PRIMARY_MODEL, settings.GEMINI_FALLBACK_MODEL) if m)
+)
+GEMINI_GENERATION_CONFIG = {
+    "temperature": 0.2,
+    "max_output_tokens": 2048,
+}
+
+# Bộ nhớ đệm câu trả lời phổ biến theo (khoa, câu hỏi chuẩn hóa) nhằm tiết kiệm quota Gemini API
+_RAG_CACHE_LOCK = threading.Lock()
+_RAG_CACHE_MAX_SIZE = 200
+_RAG_CACHE_TTL_SECONDS = 12 * 3600  # 12 giờ
+_rag_response_cache: "OrderedDict[Tuple[str, str], Tuple[float, str, List[Dict[str, Any]]]]" = OrderedDict()
+
+
+def _normalize_cache_key(query: str, khoa: str) -> Tuple[str, str]:
+    khoa_norm = (khoa or "ALL").strip().upper()
+    query_norm = " ".join((query or "").strip().lower().split())
+    return (khoa_norm, query_norm)
+
+
+def get_cached_rag_response(
+    query: str,
+    khoa: str,
+    chat_history: Optional[List[Dict[str, Any]]] = None,
+) -> Optional[Tuple[str, List[Dict[str, Any]]]]:
+    """Trả về câu trả lời từ bộ nhớ đệm cho câu hỏi độc lập (không phụ thuộc lịch sử hội thoại)."""
+    if chat_history:
+        return None
+    key = _normalize_cache_key(query, khoa)
+    if not key[1]:
+        return None
+    now = time.time()
+    with _RAG_CACHE_LOCK:
+        entry = _rag_response_cache.get(key)
+        if not entry:
+            return None
+        cached_at, answer_text, citations = entry
+        if (now - cached_at) > _RAG_CACHE_TTL_SECONDS:
+            _rag_response_cache.pop(key, None)
+            return None
+        _rag_response_cache.move_to_end(key)
+        return answer_text, [dict(c) for c in citations]
+
+
+def _set_cached_rag_response(
+    query: str,
+    khoa: str,
+    answer_text: str,
+    citations: List[Dict[str, Any]],
+    chat_history: Optional[List[Dict[str, Any]]] = None,
+) -> None:
+    if chat_history or not answer_text or not answer_text.strip():
+        return
+    key = _normalize_cache_key(query, khoa)
+    if not key[1]:
+        return
+    with _RAG_CACHE_LOCK:
+        _rag_response_cache[key] = (time.time(), answer_text, [dict(c) for c in citations])
+        _rag_response_cache.move_to_end(key)
+        while len(_rag_response_cache) > _RAG_CACHE_MAX_SIZE:
+            _rag_response_cache.popitem(last=False)
+
+
+def invalidate_rag_cache() -> None:
+    """Xóa toàn bộ bộ nhớ đệm câu trả lời khi kho văn bản quy chế có cập nhật."""
+    with _RAG_CACHE_LOCK:
+        _rag_response_cache.clear()
+
+
+def _is_quota_or_transient_error(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return any(
+        token in msg
+        for token in ("429", "quota", "rate limit", "resourceexhausted", "503", "overloaded", "unavailable")
+    )
 
 SYSTEM_PROMPT_TEMPLATE = """
 Bạn là Trợ lý Học vụ AI thông minh của Đại học Trà Vinh (TVU). 
@@ -393,19 +472,41 @@ def generate_rag_response(
     db: Session,
     chat_history: Optional[List[Dict[str, Any]]] = None
 ) -> Tuple[str, List[Dict[str, Any]]]:
-    """Thực hiện luồng RAG tìm kiếm ngữ cảnh và gọi Gemini tạo câu trả lời."""
+    """Thực hiện luồng RAG có hỗ trợ bộ nhớ đệm câu hỏi lặp và dự phòng mô hình khi chạm 429."""
+    cached = get_cached_rag_response(query, khoa, chat_history)
+    if cached is not None:
+        return cached
+
     full_prompt, citations = _prepare_rag_prompt_and_citations(query, khoa, db, chat_history)
 
     if full_prompt is None:
         return "Hiện tại chưa có dữ liệu quy chế áp dụng cho khóa của bạn về vấn đề này. Bạn vui lòng liên hệ Phòng Đào tạo TVU để được giải đáp cụ thể nhé.", []
 
-    model = genai.GenerativeModel(GEMINI_TEXT_MODEL)
-    response = model.generate_content(full_prompt)
+    last_error = None
+    response = None
+    for idx, model_name in enumerate(GEMINI_TEXT_MODELS):
+        try:
+            model = genai.GenerativeModel(model_name)
+            response = model.generate_content(full_prompt, generation_config=GEMINI_GENERATION_CONFIG)
+            break
+        except Exception as exc:
+            last_error = exc
+            if _is_quota_or_transient_error(exc) and idx < len(GEMINI_TEXT_MODELS) - 1:
+                print(f"[WARN] Model {model_name} cham gioi han/ban, chuyen sang {GEMINI_TEXT_MODELS[idx + 1]}...")
+                continue
+            raise
+
+    if response is None and last_error is not None:
+        raise last_error
+
     try:
         answer_text = response.text or ""
     except ValueError:
         answer_text = "Hiện tại hệ thống chưa thể tạo câu trả lời phù hợp cho nội dung này. Vui lòng diễn đạt lại câu hỏi hoặc liên hệ Ban Đào tạo TVU."
-    final_citations = [] if _is_unanswered_response(answer_text) else citations
+    is_unanswered = _is_unanswered_response(answer_text)
+    final_citations = [] if is_unanswered else citations
+    if not is_unanswered:
+        _set_cached_rag_response(query, khoa, answer_text, final_citations, chat_history)
 
     return answer_text, final_citations
 
@@ -417,8 +518,24 @@ def generate_rag_response_stream(
     chat_history: Optional[List[Dict[str, Any]]] = None
 ):
     """
-    Generator sinh câu trả lời RAG dạng Streaming từng chunk chữ.
+    Generator sinh câu trả lời RAG dạng Streaming từng chunk chữ,
+    tích hợp bộ nhớ đệm câu hỏi phổ biến và chuyển sang model dự phòng khi chạm 429.
     """
+    cached = get_cached_rag_response(query, khoa, chat_history)
+    if cached is not None:
+        cached_answer, cached_citations = cached
+        chunk_step = 90
+        for start in range(0, len(cached_answer), chunk_step):
+            yield {
+                "type": "content",
+                "text": cached_answer[start:start + chunk_step]
+            }
+        yield {
+            "type": "citations",
+            "citations": cached_citations
+        }
+        return
+
     full_prompt, citations = _prepare_rag_prompt_and_citations(query, khoa, db, chat_history)
 
     if full_prompt is None:
@@ -432,26 +549,48 @@ def generate_rag_response_stream(
         }
         return
 
-    model = genai.GenerativeModel(GEMINI_TEXT_MODEL)
-    # Trong google.generativeai, streaming được bật qua tham số stream=True
-    response_stream = model.generate_content(full_prompt, stream=True)
     full_response_text = ""
+    last_error = None
 
-    # Bắn từng đoạn chữ sinh ra về router
-    for chunk in response_stream:
+    for idx, model_name in enumerate(GEMINI_TEXT_MODELS):
+        yielded_any = False
         try:
-            chunk_text = chunk.text
-            if chunk_text:
-                full_response_text += chunk_text
-                yield {
-                    "type": "content",
-                    "text": chunk_text
-                }
-        except Exception:
-            continue
+            model = genai.GenerativeModel(model_name)
+            response_stream = model.generate_content(
+                full_prompt,
+                stream=True,
+                generation_config=GEMINI_GENERATION_CONFIG,
+            )
 
-    # Chỉ gửi danh sách trích dẫn nguồn nếu câu trả lời thực sự có căn cứ (không phải câu từ chối)
-    final_citations = [] if _is_unanswered_response(full_response_text) else citations
+            for chunk in response_stream:
+                try:
+                    chunk_text = chunk.text
+                    if chunk_text:
+                        yielded_any = True
+                        full_response_text += chunk_text
+                        yield {
+                            "type": "content",
+                            "text": chunk_text
+                        }
+                except Exception:
+                    continue
+            last_error = None
+            break
+        except Exception as exc:
+            last_error = exc
+            if not yielded_any and _is_quota_or_transient_error(exc) and idx < len(GEMINI_TEXT_MODELS) - 1:
+                print(f"[WARN] Stream model {model_name} cham gioi han/ban, chuyen sang {GEMINI_TEXT_MODELS[idx + 1]}...")
+                continue
+            raise
+
+    if last_error is not None:
+        raise last_error
+
+    # Chỉ gửi trích dẫn và lưu bộ nhớ đệm nếu câu trả lời thực sự có căn cứ (không cache câu từ chối)
+    is_unanswered = _is_unanswered_response(full_response_text)
+    final_citations = [] if is_unanswered else citations
+    if not is_unanswered:
+        _set_cached_rag_response(query, khoa, full_response_text, final_citations, chat_history)
     yield {
         "type": "citations",
         "citations": final_citations

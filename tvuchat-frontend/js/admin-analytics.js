@@ -61,6 +61,7 @@
                 }
             }
 
+            state.lastAnalyticsData = data;
             state.knowledgeGapsList = Array.isArray(data.knowledge_gaps) ? data.knowledge_gaps : [];
             state.analyticsDirty = false;
             state.topicAnalyticsList = data.topics || [];

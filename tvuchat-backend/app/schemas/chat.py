@@ -9,7 +9,7 @@ class CitationSchema(BaseModel):
     doc_title: str
 
 class ChatMessageRequest(BaseModel):
-    message: str = Field(..., min_length=1, max_length=2000)
+    message: str = Field(..., min_length=1, max_length=800)
     conversation_id: Optional[str] = None
     # khoa_tuyen_sinh giờ là tùy chọn
     khoa_tuyen_sinh: Optional[str] = None

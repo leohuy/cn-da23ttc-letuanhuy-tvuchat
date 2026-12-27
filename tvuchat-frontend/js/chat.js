@@ -234,7 +234,23 @@
             }, state.isGuestMode);
 
             if (!response.ok) {
-                throw new Error(`HTTP Error: ${response.status}`);
+                let errDetail = "";
+                try {
+                    const errJson = await response.json();
+                    if (typeof errJson.detail === "string") {
+                        errDetail = errJson.detail;
+                    }
+                } catch (_) {
+                    errDetail = "";
+                }
+                const displayMsg = errDetail || (
+                    response.status === 429
+                        ? "Bạn đã vượt quá giới hạn lượt hỏi cho phép. Vui lòng thử lại sau."
+                        : `Không nhận được phản hồi từ máy chủ (mã lỗi ${response.status}).`
+                );
+                botElements.contentEl.innerHTML = `<span class="text-amber-700 text-sm">${escapeHtml(displayMsg)}</span>`;
+                scrollToBottom();
+                return;
             }
 
             const reader = response.body.getReader();

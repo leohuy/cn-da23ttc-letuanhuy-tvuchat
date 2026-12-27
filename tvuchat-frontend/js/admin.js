@@ -4,6 +4,7 @@
     const { refreshLucideIcons, adminAuthFetch } = TVU.utils;
 
     TVU.adminState = {
+        lastAnalyticsData: null,
         topicAnalyticsList: [],
         selectedTopicId: null,
         topicBarChartInstance: null,
@@ -195,6 +196,7 @@
 
         bindShellEvents();
         if (TVU.adminAnalytics) TVU.adminAnalytics.initAnalyticsEvents();
+        if (TVU.adminReport) TVU.adminReport.initReportEvents();
         if (TVU.adminDocuments) TVU.adminDocuments.initDocumentsEvents();
         if (TVU.adminChunks) TVU.adminChunks.initChunksEvents();
         if (TVU.adminUsers) TVU.adminUsers.initUsersEvents();
