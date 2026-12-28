@@ -3,16 +3,19 @@ services:
     name: tvuchat
     runtime: docker
     plan: free
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: ./docker/Dockerfile
     dockerContext: .
     healthCheckPath: /health
     autoDeploy: true
     buildFilter:
       ignoredPaths:
-        - reports/**
-        - docs/**
-        - evaluation/**
-        - data/**
+        - thesis/**
+        - progress-report/**
+        - refs/**
+        - setup/**
+        - soft/**
+        - src/evaluation/**
+        - README.md
     envVars:
       - key: DATABASE_URL
         sync: false
@@ -20,4 +23,3 @@ services:
         sync: false
       - key: SECRET_KEY
         sync: false
-

@@ -14,12 +14,12 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Microsoft Office lock / temp / backup files
+# Microsoft Office lock / temp / local backup copies
 ~$*
 *.tmp
 ~WRL*.tmp
 *_backup.docx
+* - Copy.docx
 
 # Generated debug text dumps
-tvuchat-backend/data/extracted_*.txt
-
+src/tvuchat-backend/data/extracted_*.txt

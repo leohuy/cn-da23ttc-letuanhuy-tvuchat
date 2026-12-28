@@ -37,3 +37,16 @@ class UserProfileResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+# Dữ liệu cập nhật hồ sơ cá nhân (Họ tên, Khóa tuyển sinh, Ngành học)
+class UpdateProfileRequest(BaseModel):
+    full_name: str
+    khoa_tuyen_sinh: Optional[str] = None
+    nganh_hoc: Optional[str] = None
+
+
+# Dữ liệu đổi mật khẩu tài khoản đang đăng nhập
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str

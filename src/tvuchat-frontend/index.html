@@ -15,54 +15,60 @@
     <link rel="stylesheet" href="css/base.css">
 </head>
 
-<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4 font-sans text-slate-800">
+<body
+    class="relative min-h-screen flex items-center justify-center p-4 sm:p-6 font-sans text-slate-800 bg-slate-900 overflow-x-hidden">
 
-    <div
-        class="max-w-4xl w-full bg-white rounded-xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-slate-200">
+    <!-- Ảnh nền khuôn viên Đại học Trà Vinh & lớp phủ cân bằng tương phản -->
+    <div class="fixed inset-0 -z-20 bg-cover bg-center bg-no-repeat scale-[1.01]"
+        style="background-image: url('assets/tvu-campus.jpg');"></div>
+    <div class="fixed inset-0 -z-10 bg-gradient-to-br from-slate-950/60 via-slate-900/45 to-tvuBlueDark/55"></div>
 
-        <!-- Cột trái: Thông tin cổng tra cứu -->
-        <div
-            class="lg:col-span-5 bg-tvuBlue text-white p-8 flex flex-col justify-between">
-            <div>
-                <div class="flex items-center gap-3 pb-6 border-b border-white/15">
+    <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+        <!-- Cột trái: Thẻ kính mờ giới thiệu hệ thống -->
+        <div class="lg:col-span-6 flex flex-col gap-4">
+            <div
+                class="bg-slate-900/45 backdrop-blur-md border border-white/25 rounded-2xl p-7 sm:p-8 text-white shadow-2xl">
+                <div
+                    class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25">
                     <img src="assets/tvu-logo.jpg" alt="Logo Đại học Trà Vinh"
-                        class="w-11 h-11 rounded-full bg-white p-0.5 object-contain shrink-0">
-                    <div>
-                        <h1 class="text-lg font-bold tracking-tight">TVUCHAT</h1>
-                        <p class="text-blue-100 text-xs">Trường Đại học Trà Vinh</p>
-                    </div>
+                        class="w-6 h-6 rounded-full bg-white p-0.5 object-contain shrink-0">
+                    <span class="text-xs font-semibold tracking-wide uppercase text-white">Đại học Trà Vinh</span>
                 </div>
 
-                <h2 class="text-base font-semibold text-white mt-6">
-                    Cổng tra cứu quy chế và công tác học vụ
-                </h2>
-                <p class="text-blue-100 text-sm leading-relaxed mt-2">
-                    Tra cứu quy định học phần, điểm rèn luyện, học bổng, bảo lưu và điều kiện xét tốt nghiệp theo đúng khóa tuyển sinh.
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-5 leading-tight">
+                    Trợ Lý Học Vụ TVUCHAT
+                </h1>
+
+                <p class="text-sm text-slate-100/95 leading-relaxed mt-3">
+                    Nền tảng hỗ trợ sinh viên và giảng viên tra cứu nhanh quy chế học vụ, điểm rèn luyện, học bổng, bảo
+                    lưu và điều kiện xét tốt nghiệp theo đúng khóa tuyển sinh.
                 </p>
 
-                <ul class="mt-6 space-y-2.5 text-xs text-blue-100">
-                    <li class="flex items-start gap-2">
-                        <span class="mt-1 w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
-                        <span>Lọc văn bản đang có hiệu lực theo khóa K21 đến K25.</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="mt-1 w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
-                        <span>Đối chiếu trực tiếp số quyết định và trang PDF gốc.</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="mt-1 w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
-                        <span>Hỗ trợ tài khoản sinh viên và giảng viên nhà trường.</span>
-                    </li>
-                </ul>
+                <p class="text-[11px] text-slate-200/80 mt-6 pt-4 border-t border-white/20">
+                    Khoa Công nghệ thông tin, Trường Kỹ thuật và Công nghệ
+                </p>
             </div>
 
-            <p class="text-[11px] text-blue-200 pt-6 border-t border-white/15 mt-8">
-                Khoa Công nghệ thông tin, Trường Kỹ thuật và Công nghệ
-            </p>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="chat.html"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-xs tracking-wide shadow-lg transition-colors">
+                    <span>TRA CỨU NHANH (KHÁCH)</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+                <span
+                    class="px-4 py-2.5 rounded-full bg-slate-900/50 backdrop-blur-md border border-white/25 text-white/90 text-xs font-medium">
+                    Hỏi đáp quy chế 24/7
+                </span>
+            </div>
         </div>
 
-        <!-- Cột phải: Đăng nhập và đăng ký -->
-        <div class="lg:col-span-7 p-8 flex flex-col justify-center">
+        <!-- Cột phải: Khung Đăng nhập và Đăng ký -->
+        <div
+            class="lg:col-span-6 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/60 p-7 sm:p-8 flex flex-col justify-center">
 
             <div class="flex border-b border-slate-200 mb-6">
                 <button id="tab-login" type="button" data-auth-tab="login"
@@ -83,18 +89,15 @@
                 </div>
 
                 <div>
-                    <label for="login-identifier"
-                        class="block text-xs font-medium text-slate-700 mb-1">
+                    <label for="login-identifier" class="block text-xs font-medium text-slate-700 mb-1">
                         Email hoặc mã số sinh viên
                     </label>
-                    <input type="text" id="login-identifier" required
-                        placeholder="110123105 hoặc sv@st.tvu.edu.vn"
+                    <input type="text" id="login-identifier" required placeholder="110123105 hoặc sv@st.tvu.edu.vn"
                         class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
                 </div>
 
                 <div>
-                    <label for="login-password"
-                        class="block text-xs font-medium text-slate-700 mb-1">
+                    <label for="login-password" class="block text-xs font-medium text-slate-700 mb-1">
                         Mật khẩu
                     </label>
                     <div class="relative">
@@ -124,7 +127,7 @@
             <form id="register-form" class="space-y-3.5 hidden">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800">Đăng ký tài khoản</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Dành cho sinh viên và giảng viên Trường Đại học Trà Vinh.</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Dành cho sinh viên và giảng viên Đại học Trà Vinh.</p>
                 </div>
 
                 <div>
@@ -145,12 +148,14 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div id="reg-mssv-wrap">
-                        <label for="reg-mssv" class="block text-xs font-medium text-slate-700 mb-1">Mã số sinh viên *</label>
+                        <label for="reg-mssv" class="block text-xs font-medium text-slate-700 mb-1">Mã số sinh viên
+                            *</label>
                         <input type="text" id="reg-mssv" required
                             class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
                     </div>
                     <div id="reg-fullname-wrap">
-                        <label for="reg-fullname" class="block text-xs font-medium text-slate-700 mb-1">Họ và tên *</label>
+                        <label for="reg-fullname" class="block text-xs font-medium text-slate-700 mb-1">Họ và tên
+                            *</label>
                         <input type="text" id="reg-fullname" required
                             class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
                     </div>
@@ -158,7 +163,8 @@
 
                 <div id="reg-student-extra" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="reg-khoa" class="block text-xs font-medium text-slate-700 mb-1">Khóa tuyển sinh *</label>
+                        <label for="reg-khoa" class="block text-xs font-medium text-slate-700 mb-1">Khóa tuyển sinh
+                            *</label>
                         <select id="reg-khoa" required
                             class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:border-tvuBlue">
                             <option value="K21">Khóa 2021, mã K21</option>
@@ -176,16 +182,19 @@
                 </div>
 
                 <div>
-                    <label id="reg-email-label" for="reg-email" class="block text-xs font-medium text-slate-700 mb-1">Email sinh viên *</label>
+                    <label id="reg-email-label" for="reg-email"
+                        class="block text-xs font-medium text-slate-700 mb-1">Email sinh viên *</label>
                     <input type="email" id="reg-email" required autocomplete="off" placeholder="110123105@st.tvu.edu.vn"
                         class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="reg-password" class="block text-xs font-medium text-slate-700 mb-1">Mật khẩu *</label>
+                        <label for="reg-password" class="block text-xs font-medium text-slate-700 mb-1">Mật khẩu
+                            *</label>
                         <div class="relative">
-                            <input type="password" id="reg-password" required minlength="6" autocomplete="new-password" placeholder="Ít nhất 6 ký tự"
+                            <input type="password" id="reg-password" required minlength="6" autocomplete="new-password"
+                                placeholder="Ít nhất 6 ký tự"
                                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue pr-12">
                             <button type="button" data-toggle-password="reg-password"
                                 class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 text-xs font-medium">
@@ -194,9 +203,11 @@
                         </div>
                     </div>
                     <div>
-                        <label for="reg-password-confirm" class="block text-xs font-medium text-slate-700 mb-1">Nhập lại mật khẩu *</label>
+                        <label for="reg-password-confirm" class="block text-xs font-medium text-slate-700 mb-1">Nhập lại
+                            mật khẩu *</label>
                         <div class="relative">
-                            <input type="password" id="reg-password-confirm" required minlength="6" autocomplete="new-password" placeholder="Nhập lại mật khẩu"
+                            <input type="password" id="reg-password-confirm" required minlength="6"
+                                autocomplete="new-password" placeholder="Nhập lại mật khẩu"
                                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue pr-12">
                             <button type="button" data-toggle-password="reg-password-confirm"
                                 class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 text-xs font-medium">

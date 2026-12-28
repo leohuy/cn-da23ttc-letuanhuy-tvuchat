@@ -10,7 +10,14 @@ from app.api.deps import get_db, get_current_user
 from app.core.rate_limiter import check_register_rate_limit, record_register_success
 from app.db import models
 from app.core.security import get_password_hash, verify_password, create_access_token
-from app.schemas.auth import RegisterRequest, LoginRequest, TokenResponse, UserProfileResponse
+from app.schemas.auth import (
+    RegisterRequest,
+    LoginRequest,
+    TokenResponse,
+    UserProfileResponse,
+    UpdateProfileRequest,
+    ChangePasswordRequest,
+)
 
 router = APIRouter()
 
@@ -231,3 +238,100 @@ def get_me(current_user: models.User = Depends(get_current_user)):
         khoa_tuyen_sinh=profile.khoa_tuyen_sinh if profile and profile.khoa_tuyen_sinh else "ALL",
         nganh_hoc=profile.nganh_hoc if profile and profile.nganh_hoc else ""
     )
+
+
+ALLOWED_STUDENT_KHOA = ("K21", "K22", "K23", "K24", "K25")
+
+
+@router.patch("/me", response_model=UserProfileResponse)
+def update_my_profile(
+    payload: UpdateProfileRequest,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
+    """Cho phép người dùng cập nhật thông tin cơ bản trong hồ sơ cá nhân."""
+    full_name = (payload.full_name or "").strip()
+    if not full_name or len(full_name) > 100:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Họ và tên không được để trống và tối đa 100 ký tự."
+        )
+
+    is_student = current_user.role == "STUDENT"
+    profile = current_user.profile
+
+    if is_student:
+        khoa = (payload.khoa_tuyen_sinh or (profile.khoa_tuyen_sinh if profile else "K23")).strip().upper()
+        if khoa not in ALLOWED_STUDENT_KHOA:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Khóa tuyển sinh hợp lệ nằm trong khoảng K21 đến K25."
+            )
+        nganh_hoc = (payload.nganh_hoc or "").strip()
+        if not nganh_hoc or len(nganh_hoc) > 100:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Vui lòng nhập Ngành học (tối đa 100 ký tự)."
+            )
+    else:
+        khoa = "ALL"
+        default_dept = "Quản trị viên" if current_user.role == "ADMIN" else "Giảng viên TVU"
+        nganh_hoc = (payload.nganh_hoc or "").strip()[:100] or (profile.nganh_hoc if profile and profile.nganh_hoc else default_dept)
+
+    if not profile:
+        profile = models.StudentProfile(
+            user_id=current_user.id,
+            mssv=None,
+            full_name=full_name,
+            khoa_tuyen_sinh=khoa,
+            nganh_hoc=nganh_hoc,
+        )
+        db.add(profile)
+    else:
+        profile.full_name = full_name
+        profile.khoa_tuyen_sinh = khoa
+        profile.nganh_hoc = nganh_hoc
+
+    db.commit()
+    db.refresh(profile)
+
+    return UserProfileResponse(
+        user_id=current_user.id,
+        email=current_user.email,
+        role=current_user.role,
+        mssv=profile.mssv or "",
+        full_name=profile.full_name,
+        khoa_tuyen_sinh=profile.khoa_tuyen_sinh,
+        nganh_hoc=profile.nganh_hoc,
+    )
+
+
+@router.post("/change-password")
+def change_my_password(
+    payload: ChangePasswordRequest,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
+    """Đổi mật khẩu cho tài khoản đang đăng nhập (xác minh mật khẩu cũ trước khi cập nhật)."""
+    if not current_user.hashed_password or not verify_password(payload.current_password or "", current_user.hashed_password):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Mật khẩu hiện tại không chính xác."
+        )
+
+    new_pw = payload.new_password or ""
+    if len(new_pw) < 6 or len(new_pw) > 128:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Mật khẩu mới phải có từ 6 đến 128 ký tự."
+        )
+
+    if new_pw == payload.current_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Mật khẩu mới phải khác mật khẩu hiện tại."
+        )
+
+    current_user.hashed_password = get_password_hash(new_pw)
+    db.commit()
+    return {"message": "Đã đổi mật khẩu thành công."}

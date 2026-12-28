@@ -96,14 +96,24 @@
                         </div>
                     </div>
                 </div>
-                <button type="button" id="btn-logout" title="Đăng xuất"
-                    class="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-700/60 rounded-lg transition-colors shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                    </svg>
-                </button>
+                <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" id="btn-edit-profile" title="Chỉnh sửa hồ sơ"
+                        class="hidden p-2 text-slate-400 hover:text-white hover:bg-slate-700/60 rounded-lg transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                    </button>
+                    <button type="button" id="btn-logout" title="Đăng xuất"
+                        class="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-700/60 rounded-lg transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
     </aside>
@@ -296,6 +306,127 @@
                     Đóng
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal chỉnh sửa hồ sơ cá nhân & đổi mật khẩu -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+        <div class="bg-white rounded-xl max-w-md w-full p-5 shadow-lg border border-slate-200">
+            <div class="flex items-start justify-between gap-3 pb-3">
+                <div>
+                    <h4 class="font-bold text-slate-800 text-sm">Tài khoản cá nhân</h4>
+                    <p class="text-xs text-slate-500 mt-0.5">Cập nhật hồ sơ học vụ hoặc đổi mật khẩu đăng nhập</p>
+                </div>
+                <button type="button" data-action="close-profile-modal" class="text-slate-400 hover:text-slate-600 p-1"
+                    aria-label="Đóng">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="flex border-b border-slate-200 mb-4">
+                <button type="button" id="profile-tab-info" data-profile-tab="info"
+                    class="pb-2 px-3 text-xs font-semibold border-b-2 border-tvuBlue text-tvuBlue transition-colors">
+                    Thông tin cá nhân
+                </button>
+                <button type="button" id="profile-tab-password" data-profile-tab="password"
+                    class="pb-2 px-3 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-600 transition-colors">
+                    Đổi mật khẩu
+                </button>
+            </div>
+
+            <form id="profile-form" class="space-y-3.5 text-sm">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+                    <div><span class="text-slate-500">Email:</span> <strong id="profile-email-display" class="text-slate-800">-</strong></div>
+                    <div id="profile-mssv-row" class="hidden"><span class="text-slate-500">MSSV:</span> <strong id="profile-mssv-display" class="text-slate-800">-</strong></div>
+                </div>
+
+                <div>
+                    <label for="profile-fullname" class="block text-xs font-medium text-slate-700 mb-1">Họ và tên *</label>
+                    <input type="text" id="profile-fullname" required maxlength="100"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
+                </div>
+
+                <div id="profile-khoa-wrap">
+                    <label for="profile-khoa" class="block text-xs font-medium text-slate-700 mb-1">Khóa tuyển sinh *</label>
+                    <select id="profile-khoa"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:border-tvuBlue">
+                        <option value="K21">Khóa 2021, mã K21</option>
+                        <option value="K22">Khóa 2022, mã K22</option>
+                        <option value="K23">Khóa 2023, mã K23</option>
+                        <option value="K24">Khóa 2024, mã K24</option>
+                        <option value="K25">Khóa 2025, mã K25</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label id="profile-nganh-label" for="profile-nganh" class="block text-xs font-medium text-slate-700 mb-1">Ngành học *</label>
+                    <input type="text" id="profile-nganh" maxlength="100"
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue">
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                    <button type="button" data-action="close-profile-modal"
+                        class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors">
+                        Hủy
+                    </button>
+                    <button type="submit" id="btn-save-profile"
+                        class="px-4 py-1.5 rounded-lg bg-tvuBlue hover:bg-tvuBlueDark text-white text-xs font-semibold transition-colors">
+                        Lưu thay đổi
+                    </button>
+                </div>
+            </form>
+
+            <form id="password-form" class="hidden space-y-3.5 text-sm">
+                <div>
+                    <label for="pw-current" class="block text-xs font-medium text-slate-700 mb-1">Mật khẩu hiện tại *</label>
+                    <div class="relative">
+                        <input type="password" id="pw-current" required autocomplete="current-password" placeholder="Nhập mật khẩu hiện tại"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue pr-12">
+                        <button type="button" data-toggle-pw="pw-current"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 text-xs font-medium">
+                            Hiện
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="pw-new" class="block text-xs font-medium text-slate-700 mb-1">Mật khẩu mới *</label>
+                    <div class="relative">
+                        <input type="password" id="pw-new" required minlength="6" maxlength="128" autocomplete="new-password" placeholder="Ít nhất 6 ký tự"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue pr-12">
+                        <button type="button" data-toggle-pw="pw-new"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 text-xs font-medium">
+                            Hiện
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="pw-confirm" class="block text-xs font-medium text-slate-700 mb-1">Nhập lại mật khẩu mới *</label>
+                    <div class="relative">
+                        <input type="password" id="pw-confirm" required minlength="6" maxlength="128" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-tvuBlue pr-12">
+                        <button type="button" data-toggle-pw="pw-confirm"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 text-xs font-medium">
+                            Hiện
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                    <button type="button" data-action="close-profile-modal"
+                        class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors">
+                        Hủy
+                    </button>
+                    <button type="submit" id="btn-save-password"
+                        class="px-4 py-1.5 rounded-lg bg-tvuBlue hover:bg-tvuBlueDark text-white text-xs font-semibold transition-colors">
+                        Đổi mật khẩu
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 

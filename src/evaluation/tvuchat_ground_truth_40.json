@@ -1,0 +1,414 @@
+{
+  "dataset_info": {
+    "name": "TVUCHAT Ground Truth Evaluation Set",
+    "institution": "Trường Đại học Trà Vinh (TVU)",
+    "total_questions": 40,
+    "distribution": {
+      "direct_lookup": 25,
+      "natural_multihop": 10,
+      "out_of_scope": 5
+    }
+  },
+  "test_cases": [
+    {
+      "id": "Q01",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Đăng ký học phần và Học lại",
+      "expected_behavior": "answer",
+      "question": "Trong học kỳ chính, sinh viên được phép rút bớt học phần đã đăng ký trong thời hạn bao lâu? Nếu tự ý bỏ học sau thời hạn này thì bị xử lý như thế nào?",
+      "ground_truth": "Sinh viên chỉ được phép rút bớt học phần đã đăng ký trong vòng 02 tuần kể từ đầu học kỳ chính. Kể từ tuần thứ 03, học phần vẫn giữ nguyên trong hệ thống; nếu sinh viên không đi học sẽ bị xem như tự ý bỏ học và nhận điểm F (hoặc điểm E theo quy chế cũ).",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 20, Khoản 2"
+    },
+    {
+      "id": "Q02",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Đăng ký học phần và Học lại",
+      "expected_behavior": "answer",
+      "question": "Sinh viên cần tham dự tối thiểu bao nhiêu phần trăm thời gian lên lớp lý thuyết để đủ điều kiện dự thi kết thúc học phần và không phải học lại?",
+      "ground_truth": "Sinh viên phải tham dự ít nhất 80% thời gian lên lớp lý thuyết và thực hiện đầy đủ các bài thực hành, thực tập theo đề cương chi tiết học phần; nếu vi phạm sẽ bị cấm thi (điểm 0/F) và phải đăng ký học lại.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 23"
+    },
+    {
+      "id": "Q03",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Đăng ký học phần và Học lại",
+      "expected_behavior": "answer",
+      "question": "Khi bị điểm F ở một học phần bắt buộc hoặc học phần tự chọn, sinh viên phải thực hiện việc học lại theo quy định nào?",
+      "ground_truth": "Với học phần bắt buộc, sinh viên bắt buộc phải đăng ký học lại đúng học phần đó ở các học kỳ sau. Với học phần tự chọn, sinh viên có thể đăng ký học lại chính học phần đó hoặc đăng ký đổi sang học phần tự chọn tương đương khác trong cùng nhóm.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 26"
+    },
+    {
+      "id": "Q04",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Đăng ký học phần và Học lại",
+      "expected_behavior": "answer",
+      "question": "Sinh viên đã đạt học phần có được đăng ký học cải thiện điểm để nâng cao điểm trung bình chung tích lũy không, và kết quả học phần được tính theo điểm của lần học nào?",
+      "ground_truth": "Sinh viên có học phần đạt yêu cầu (từ điểm D trở lên) được phép đăng ký học lại học phần đó để cải thiện điểm trung bình chung tích lũy. Điểm chính thức của học phần được lấy theo kết quả cao nhất trong các lần học.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 26, Khoản 2"
+    },
+    {
+      "id": "Q05",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Đăng ký học phần và Học lại",
+      "expected_behavior": "answer",
+      "question": "Sinh viên bị lập biên bản kỷ luật mức Đình chỉ thi trong giờ thi kết thúc học phần thì có được dự thi lại lần 2 hay phải học lại?",
+      "ground_truth": "Sinh viên bị Đình chỉ thi phải nhận điểm 0, rời phòng thi ngay, không được tham gia thi lần 2 và bắt buộc phải đăng ký học lại học phần đó.",
+      "source": "QĐ 4363/QĐ-ĐHTV, Điều 25 (Khoản 2) & Điều 32 (Khoản 1d)"
+    },
+    {
+      "id": "Q06",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Xét tốt nghiệp",
+      "expected_behavior": "answer",
+      "question": "Sinh viên hệ chính quy cần đáp ứng những điều kiện chung nào về tích lũy tín chỉ, điểm trung bình tích lũy toàn khóa và chuẩn đầu ra để được xét và công nhận tốt nghiệp?",
+      "ground_truth": "Sinh viên được xét và công nhận tốt nghiệp khi có đủ các điều kiện: (1) Tích lũy đủ học phần, số tín chỉ và hoàn thành các nội dung bắt buộc khác theo yêu cầu của chương trình đào tạo, đạt chuẩn đầu ra của chương trình đào tạo; (2) Điểm trung bình tích lũy của toàn khóa học đạt từ mức Trung bình trở lên; (3) Tại thời điểm xét tốt nghiệp không bị truy cứu trách nhiệm hình sự hoặc không đang trong thời gian bị kỷ luật ở mức đình chỉ học tập.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 33, Khoản 1"
+    },
+    {
+      "id": "Q07",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Xét tốt nghiệp",
+      "expected_behavior": "answer",
+      "question": "Thời gian học tập tối đa để hoàn thành chương trình và xét tốt nghiệp đối với hệ đại học thiết kế 4 năm và 5 năm là bao lâu?",
+      "ground_truth": "Chương trình thiết kế 4 năm có thời gian học tập tối đa là 8 năm; chương trình thiết kế 5 năm có thời gian học tập tối đa là 10 năm (trừ các đối tượng ưu tiên tuyển sinh được quy định không giới hạn thời gian tối đa).",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 6"
+    },
+    {
+      "id": "Q08",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Xét tốt nghiệp",
+      "expected_behavior": "answer",
+      "question": "Trường hợp nào sinh viên có điểm trung bình tích lũy toàn khóa đạt loại Xuất sắc hoặc Giỏi sẽ bị hạ một bậc xếp hạng bằng tốt nghiệp?",
+      "ground_truth": "Hạng tốt nghiệp loại Xuất sắc hoặc Giỏi sẽ bị giảm đi một mức nếu tổng số tín chỉ của các học phần phải học lại vượt quá 5% so với tổng số tín chỉ quy định của toàn chương trình đào tạo (hoặc sinh viên từng bị kỷ luật từ mức cảnh cáo trở lên trong thời gian học).",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 37, Khoản 1a"
+    },
+    {
+      "id": "Q09",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Xét tốt nghiệp",
+      "expected_behavior": "answer",
+      "question": "Sinh viên có đề tài nghiên cứu khoa học cấp Khoa nghiệm thu đạt loại Tốt hoặc bài báo khoa học thuộc danh mục HĐCDGS thì được quy đổi/cộng điểm khóa luận tốt nghiệp như thế nào?",
+      "ground_truth": "Chủ nhiệm đề tài NCKH cấp Khoa nghiệm thu đạt loại Tốt được quy đổi điểm đồ án/khóa luận tốt nghiệp là 8,0 điểm (B+); sinh viên là tác giả thứ nhất của bài báo đăng trên tạp chí thuộc danh mục HĐCDGS được cộng 1,0 điểm (tổng điểm không vượt quá 10).",
+      "source": "QĐ 3213/QĐ-ĐHTV, Điều 15, Khoản 5"
+    },
+    {
+      "id": "Q10",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Xét tốt nghiệp",
+      "expected_behavior": "answer",
+      "question": "Theo Khung Năng lực số ban hành năm 2026, sinh viên tất cả các ngành đào tạo phải đạt tối thiểu bậc mấy và thông qua học phần nền tảng nào?",
+      "ground_truth": "Nhóm năng lực số nền tảng được đưa vào học phần Công nghệ số và Ứng dụng, yêu cầu sinh viên tất cả các ngành đạt tối thiểu Bậc 3 theo Thông tư 02/2025/TT-BGDĐT (gồm 6 miền năng lực với 24 năng lực thành phần).",
+      "source": "QĐ 2023/QĐ-ĐHTV, Điều 2 & Mục A"
+    },
+    {
+      "id": "Q11",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Học phí và Học bổng",
+      "expected_behavior": "answer",
+      "question": "Học bổng khuyến khích học tập tại Đại học Trà Vinh gồm những mức nào, tương ứng bao nhiêu phần trăm mức trần học phí và cấp mấy tháng mỗi năm học?",
+      "ground_truth": "Có 3 mức: loại Khá = 100%, loại Giỏi = 110%, loại Xuất sắc = 120% mức trần học phí. Học bổng được xét theo HK1, HK2 và cấp 10 tháng trong một năm học.",
+      "source": "QĐ 5881/QĐ-ĐHTV, Điều 2 (Khoản 1) & Điều 5 (Khoản 4)"
+    },
+    {
+      "id": "Q12",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Học phí và Học bổng",
+      "expected_behavior": "answer",
+      "question": "Điều kiện kết hợp giữa điểm trung bình chung học kỳ và điểm rèn luyện để đạt học bổng khuyến khích học tập loại Giỏi và Xuất sắc là gì?",
+      "ground_truth": "Loại Xuất sắc yêu cầu cả điểm học tập và điểm rèn luyện đều đạt loại Xuất sắc; loại Giỏi yêu cầu điểm học tập từ loại Giỏi trở lên và điểm rèn luyện từ loại Tốt trở lên; loại Khá yêu cầu cả hai đạt từ loại Khá trở lên.",
+      "source": "QĐ 5881/QĐ-ĐHTV, Điều 5, Khoản 4"
+    },
+    {
+      "id": "Q13",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Học phí và Học bổng",
+      "expected_behavior": "answer",
+      "question": "Quy trình xét duyệt, giải quyết khiếu nại và chi trả tiền học bổng khuyến khích học tập cho sinh viên diễn ra trong thời hạn bao nhiêu ngày?",
+      "ground_truth": "Hoàn thành xét duyệt trong vòng 25 ngày kể từ ngày nhận bảng điểm từ Phòng Khảo thí; thời gian giải quyết khiếu nại là 05 ngày; chi trả qua tài khoản ATM của sinh viên trong vòng 07 ngày làm việc sau khi có quyết định công nhận.",
+      "source": "QĐ 5881/QĐ-ĐHTV"
+    },
+    {
+      "id": "Q14",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Học phí và Học bổng",
+      "expected_behavior": "answer",
+      "question": "Sinh viên hệ chính quy cần đáp ứng điều kiện tối thiểu về khối lượng tín chỉ đăng ký học tập trung trong học kỳ và kết quả học phần như thế nào để được xét cấp học bổng khuyến khích học tập?",
+      "ground_truth": "Sinh viên hệ chính quy được xét cấp học bổng khuyến khích học tập khi đăng ký học tập trung tối thiểu 15 tín chỉ trong học kỳ xét học bổng (trừ học kỳ cuối khóa), có kết quả học tập và rèn luyện đạt từ loại Khá trở lên, không có học phần nào không đạt (điểm F) và không bị kỷ luật từ mức khiển trách trở lên.",
+      "source": "QĐ 5881/QĐ-ĐHTV, Điều 4 & Điều 5"
+    },
+    {
+      "id": "Q15",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Học phí và Học bổng",
+      "expected_behavior": "answer",
+      "question": "Việc phân bổ kinh phí và xác định số lượng suất học bổng khuyến khích học tập cho từng ngành học, khoa đào tạo tại Đại học Trà Vinh được thực hiện theo nguyên tắc nào?",
+      "ground_truth": "Nhà trường căn cứ vào quỹ kinh phí dành cấp học bổng khuyến khích học tập để phân bổ kinh phí cho từng ngành học, khoa đào tạo. Trưởng đơn vị đào tạo căn cứ vào kinh phí được cấp để xác định số lượng suất học bổng cho từng khối học, ngành học thuộc đơn vị quản lý (xét từ cao xuống thấp đến hết số suất được phân bổ; trường hợp số sinh viên đủ điều kiện nhiều hơn số suất thì Hiệu trưởng/Giám đốc quyết định).",
+      "source": "QĐ 5881/QĐ-ĐHTV, Điều 8"
+    },
+    {
+      "id": "Q16",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Bảo lưu và Chuyển ngành",
+      "expected_behavior": "answer",
+      "question": "Sinh viên Khoa Kỹ thuật và Công nghệ cần liên hệ trực tiếp phòng chức năng nào để nộp hồ sơ xin bảo lưu kết quả học tập, dừng học tạm thời hoặc chuyển ngành?",
+      "ground_truth": "Sinh viên liên hệ trực tiếp Phòng Đào tạo (phòng A11.201) để được hướng dẫn biểu mẫu và tiếp nhận hồ sơ bảo lưu, dừng học tạm thời hoặc chuyển ngành.",
+      "source": "Sổ tay SV Khoa KT&CN 2024, Phần 2"
+    },
+    {
+      "id": "Q17",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Bảo lưu và Chuyển ngành",
+      "expected_behavior": "answer",
+      "question": "Sinh viên được phép xin nghỉ học tạm thời và bảo lưu kết quả đã học trong những trường hợp nào?",
+      "ground_truth": "Sinh viên được xin nghỉ học tạm thời và bảo lưu kết quả khi: được điều động vào lực lượng vũ trang; đại diện quốc gia dự thi/giải đấu quốc tế; bị ốm, thai sản hoặc tai nạn phải điều trị dài ngày có xác nhận y tế; hoặc vì nhu cầu cá nhân khác sau khi đã học tối thiểu 01 học kỳ tại Trường và không thuộc diện bị buộc thôi học hay xem xét kỷ luật.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 15"
+    },
+    {
+      "id": "Q18",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Bảo lưu và Chuyển ngành",
+      "expected_behavior": "answer",
+      "question": "Thời gian sinh viên nghỉ học tạm thời vì nhu cầu cá nhân có được tính vào thời gian đào tạo tối đa của khóa học không?",
+      "ground_truth": "Có. Thời gian nghỉ học tạm thời vì nhu cầu cá nhân được tính vào tổng thời gian học tập tối đa của khóa học (tối đa 8 năm đối với chương trình 4 năm và 10 năm đối với chương trình 5 năm).",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 15 & Điều 6"
+    },
+    {
+      "id": "Q19",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Bảo lưu và Chuyển ngành",
+      "expected_behavior": "answer",
+      "question": "Sinh viên thuộc diện bị buộc thôi học theo quy chế đào tạo đại học có được quyền xin xét chuyển sang học các chương trình đào tạo khác ở trình độ thấp hơn hoặc hình thức đào tạo tương ứng không?",
+      "ground_truth": "Có. Sinh viên thuộc diện bị buộc thôi học được quyền xin xét chuyển sang học các chương trình đào tạo ở trình độ thấp hơn hoặc chương trình giáo dục thường xuyên tương ứng nếu đáp ứng các điều kiện theo quy định của Nhà trường.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 10, Khoản 4"
+    },
+    {
+      "id": "Q20",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Bảo lưu và Chuyển ngành",
+      "expected_behavior": "answer",
+      "question": "Kết quả các học phần sinh viên đã tích lũy ở ngành cũ được xử lý ra sao sau khi được chấp thuận chuyển ngành?",
+      "ground_truth": "Các học phần đã đạt ở chương trình cũ có cùng mã học phần hoặc có nội dung, khối lượng tín chỉ tương đương trong chương trình ngành mới được xem xét công nhận và bảo lưu điểm; sinh viên phải học bổ sung các học phần còn thiếu của ngành chuyển đến.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 16 & Điều 13"
+    },
+    {
+      "id": "Q21",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Điểm GPA và Cảnh báo học vụ",
+      "expected_behavior": "answer",
+      "question": "Điểm trung bình chung học kỳ (ĐTBCHK) và điểm trung bình chung tích lũy (ĐTBCTL) được tính theo công thức nào, và những học phần nào không được tính vào điểm trung bình chung này?",
+      "ground_truth": "ĐTBCHK và ĐTBCTL được tính bằng tổng tích của điểm từng học phần nhân với số tín chỉ của học phần đó, chia cho tổng số tín chỉ của các học phần được tính điểm (làm tròn đến 2 chữ số thập phân). Các học phần Giáo dục thể chất, Giáo dục quốc phòng – an ninh và các học phần chỉ đánh giá đạt/không đạt không tính vào ĐTBCHK và ĐTBCTL.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 9"
+    },
+    {
+      "id": "Q22",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Điểm GPA và Cảnh báo học vụ",
+      "expected_behavior": "answer",
+      "question": "Khi sinh viên bị điểm F ở lần thi thứ nhất và thi lại lần thứ hai, điểm tổng kết học phần lần 2 có bị khống chế mức tối đa không?",
+      "ground_truth": "Nếu thi lại do không đạt lần 1, điểm tổng kết lần 2 lớn hơn 6,9 sẽ bị khống chế tối đa là 6,9 điểm (C+, hệ 4 là 2,5). Nếu vắng thi lần 1 có phép được duyệt trước ngày thi thì lần thi thứ 2 được tính như lần đầu nên không bị giới hạn điểm trần này.",
+      "source": "QĐ 4363/QĐ-ĐHTV, Điều 25, Khoản 1e & Khoản 3"
+    },
+    {
+      "id": "Q23",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Điểm GPA và Cảnh báo học vụ",
+      "expected_behavior": "answer",
+      "question": "Các ngưỡng điểm trung bình tích lũy (GPA) và số tín chỉ nợ đọng khiến sinh viên hệ tín chỉ bị cảnh báo học tập là bao nhiêu?",
+      "ground_truth": "Sinh viên bị cảnh báo học tập khi: nợ đọng từ đầu khóa vượt quá 24 tín chỉ hoặc rớt quá 50% tín chỉ đăng ký trong kỳ; ĐTBCHK dưới 0,80 (học kỳ đầu) hoặc dưới 1,00 (các học kỳ sau); hoặc ĐTBCTL đạt dưới 1,20 (năm nhất), dưới 1,40 (năm hai), dưới 1,60 (năm ba) và dưới 1,80 (từ năm tư trở đi).",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 10, Khoản 1"
+    },
+    {
+      "id": "Q24",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Điểm GPA và Cảnh báo học vụ",
+      "expected_behavior": "answer",
+      "question": "Sinh viên bị cảnh báo học tập bao nhiêu lần liên tiếp thì bị Nhà trường ra quyết định buộc thôi học?",
+      "ground_truth": "Sinh viên sẽ bị buộc thôi học nếu số lần cảnh báo học tập vượt quá 02 lần liên tiếp (tức bị cảnh báo học tập ở 03 học kỳ chính liên tiếp).",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 10, Khoản 4a"
+    },
+    {
+      "id": "Q25",
+      "group": "Tra cứu quy định trực tiếp theo từng chủ đề",
+      "group_code": "direct_lookup",
+      "category": "Điểm GPA và Cảnh báo học vụ",
+      "expected_behavior": "answer",
+      "question": "Thời hạn sinh viên nộp đơn xin phúc khảo bài thi kết thúc học phần và đề nghị điều chỉnh sai sót điểm số là bao nhiêu ngày?",
+      "ground_truth": "Nộp đơn xin phúc khảo trong vòng 15 ngày kể từ ngày niêm yết kết quả (không áp dụng cho báo cáo, vấn đáp, thực hành, trắc nghiệm trên máy tính); đề nghị điều chỉnh sai sót nhập điểm trong vòng 30 ngày kể từ ngày niêm yết (không điều chỉnh điểm quá trình).",
+      "source": "QĐ 4363/QĐ-ĐHTV, Điều 28"
+    },
+    {
+      "id": "Q26",
+      "group": "Diễn đạt tự nhiên, Tổng hợp điều kiện",
+      "group_code": "natural_multihop",
+      "category": "Câu hỏi sử dụng ngôn ngữ đời thường của sinh viên",
+      "expected_behavior": "answer",
+      "question": "Cho mình hỏi học kỳ chính này mình đăng ký hơi nhiều tín chỉ, giờ đã sang tuần thứ 3 rồi thì mình còn làm thủ tục rút bớt học phần đã đăng ký được không, nếu tự ý bỏ học luôn môn đó thì bị xử lý điểm như thế nào?",
+      "ground_truth": "Không thể rút bớt học phần được nữa. Sinh viên chỉ được phép rút bớt học phần đã đăng ký trong vòng 02 tuần đầu học kỳ chính; kể từ tuần thứ 03, học phần vẫn giữ nguyên trong hệ thống và nếu tự ý bỏ học sẽ bị nhận điểm F (hoặc điểm E theo quy chế cũ) và phải đăng ký học lại nếu là môn bắt buộc.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 20 (Khoản 2) & Điều 26"
+    },
+    {
+      "id": "Q27",
+      "group": "Diễn đạt tự nhiên, Tổng hợp điều kiện",
+      "group_code": "natural_multihop",
+      "category": "Câu hỏi sử dụng ngôn ngữ đời thường của sinh viên",
+      "expected_behavior": "answer",
+      "question": "Mình mới học xong học kỳ 1 năm nhất, điểm trung bình tích lũy đạt trên 2,0 và không vi phạm kỷ luật, giờ muốn xin nghỉ học tạm thời (bảo lưu) vì lý do cá nhân thì có đủ điều kiện không và thời gian nghỉ này có tính vào quỹ thời gian học tập tối đa của khóa học không?",
+      "ground_truth": "Đủ điều kiện vì bạn đã học tối thiểu 01 học kỳ tại Trường, đạt ĐTBCTL không dưới 2,00 và không thuộc diện bị xem xét buộc thôi học hay kỷ luật. Thời gian nghỉ học tạm thời vì lý do cá nhân được tính vào tổng thời gian học tập tối đa của khóa học (tối đa 8 năm với chương trình 4 năm và 10 năm với chương trình 5 năm).",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 15 & Điều 6"
+    },
+    {
+      "id": "Q28",
+      "group": "Diễn đạt tự nhiên, Tổng hợp điều kiện",
+      "group_code": "natural_multihop",
+      "category": "Câu hỏi sử dụng ngôn ngữ đời thường của sinh viên",
+      "expected_behavior": "answer",
+      "question": "Hôm trước thi lần 1 mình bị rớt điểm F, giờ thi lại lần 2 mình làm bài tốt tầm 8,5 điểm thì bảng điểm có ghi 8,5 không, hay chỉ khi nào vắng thi có phép mới được giữ nguyên điểm cao?",
+      "ground_truth": "Bảng điểm chỉ ghi tối đa 6,9 điểm (C+) vì bạn thi lại do không đạt ở lần 1. Chỉ trường hợp vắng thi lần 1 có phép được Trưởng khoa/Đơn vị QLĐT duyệt trước ngày thi thì lần thi thứ 2 mới được tính như lần đầu và giữ nguyên điểm 8,5.",
+      "source": "QĐ 4363/QĐ-ĐHTV, Điều 25 (Khoản 1e & Khoản 3)"
+    },
+    {
+      "id": "Q29",
+      "group": "Diễn đạt tự nhiên, Tổng hợp điều kiện",
+      "group_code": "natural_multihop",
+      "category": "Câu hỏi sử dụng ngôn ngữ đời thường của sinh viên",
+      "expected_behavior": "answer",
+      "question": "Kỳ này điểm học tập của mình đạt mức Xuất sắc luôn nhưng điểm rèn luyện chỉ được loại Khá thôi thì mình có được nhận học bổng Xuất sắc hoặc Giỏi không ạ?",
+      "ground_truth": "Bạn chỉ được xét mức học bổng loại Khá (100% mức trần học phí). Học bổng Xuất sắc yêu cầu cả học tập và rèn luyện đều đạt Xuất sắc, còn mức Giỏi yêu cầu điểm rèn luyện tối thiểu từ loại Tốt trở lên.",
+      "source": "QĐ 5881/QĐ-ĐHTV, Điều 5, Khoản 4"
+    },
+    {
+      "id": "Q30",
+      "group": "Diễn đạt tự nhiên, Tổng hợp điều kiện",
+      "group_code": "natural_multihop",
+      "category": "Câu hỏi sử dụng ngôn ngữ đời thường của sinh viên",
+      "expected_behavior": "answer",
+      "question": "Kỳ này điểm trung bình chung học tập của mình đạt loại Giỏi và điểm rèn luyện đạt loại Tốt thì mình đủ điều kiện nhận học bổng khuyến khích học tập mức nào, và sau khi có hồ sơ đề nghị thanh toán thì bao lâu tiền học bổng mới chuyển vào tài khoản ATM của mình?",
+      "ground_truth": "Với điểm học tập loại Giỏi và điểm rèn luyện loại Tốt, bạn đủ điều kiện xét học bổng khuyến khích học tập loại Giỏi. Sau khi có hồ sơ đề nghị thanh toán hợp lệ, Phòng Tài chính sẽ lập thủ tục chi trả chuyển khoản vào tài khoản ATM của sinh viên trong vòng 07 ngày làm việc.",
+      "source": "QĐ 5881/QĐ-ĐHTV, Điều 5 (Khoản 4) & Quy trình chi trả"
+    },
+    {
+      "id": "Q31",
+      "group": "Diễn đạt tự nhiên, Tổng hợp điều kiện",
+      "group_code": "natural_multihop",
+      "category": "Câu hỏi sử dụng ngôn ngữ đời thường của sinh viên",
+      "expected_behavior": "answer",
+      "question": "Mình đang học năm 2, hiện tại nợ tổng cộng 25 tín chỉ với GPA tích lũy còn 1,35 thì kỳ này có bị dính cảnh báo học vụ không, và nếu bị cảnh báo liên tục mấy kỳ thì mới bị buộc thôi học?",
+      "ground_truth": "Bạn bị cảnh báo học tập vì vi phạm cả hai ngưỡng của sinh viên năm thứ hai (nợ quá 24 tín chỉ và ĐTBCTL dưới 1,40). Nếu bị cảnh báo học tập vượt quá 02 lần liên tiếp (tức 03 học kỳ chính liên tiếp), bạn sẽ bị buộc thôi học.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 10 (Khoản 1 & Khoản 4a)"
+    },
+    {
+      "id": "Q32",
+      "group": "Diễn đạt tự nhiên, Tổng hợp điều kiện",
+      "group_code": "natural_multihop",
+      "category": "Câu hỏi sử dụng ngôn ngữ đời thường của sinh viên",
+      "expected_behavior": "answer",
+      "question": "Trong giờ thi kết thúc học phần, nếu mình lỡ vi phạm quy chế bị lập biên bản Đình chỉ thi thì môn đó có được đăng ký thi lại lần 2 không hay phải học lại, và khi học lại đạt điểm cao thì bảng điểm có bị khống chế mức điểm tối đa như thi lại lần 2 không?",
+      "ground_truth": "Nếu bị Đình chỉ thi, bạn nhận điểm 0, không được dự thi lại lần 2 mà bắt buộc phải đăng ký học lại học phần đó. Khi đăng ký học lại (khác với thi lại lần 2 do không đạt lần 1 vốn bị khống chế tối đa 6,9 điểm C+), kết quả học lại của bạn sẽ được tính theo điểm thực tế đạt được.",
+      "source": "QĐ 4363/QĐ-ĐHTV, Điều 25 (Khoản 1e, Khoản 2) & Điều 32 (Khoản 1d)"
+    },
+    {
+      "id": "Q33",
+      "group": "Diễn đạt tự nhiên, Tổng hợp điều kiện",
+      "group_code": "natural_multihop",
+      "category": "Câu hỏi sử dụng ngôn ngữ đời thường của sinh viên",
+      "expected_behavior": "answer",
+      "question": "Tới lúc xét tốt nghiệp điểm tích lũy toàn khóa của mình được 3,65 (mức Xuất sắc) nhưng hồi năm nhất mình từng học lại tổng cộng 10 tín chỉ trên tổng 135 tín chỉ toàn khóa thì bằng tốt nghiệp có bị hạ xuống loại Giỏi không?",
+      "ground_truth": "Có, bị hạ xuống loại Giỏi. Tỷ lệ tín chỉ học lại của bạn là 10/135 ≈ 7,41% > 5%, nên hạng tốt nghiệp Xuất sắc bị giảm một mức xuống còn loại Giỏi.",
+      "source": "QĐ 9101/QĐ-ĐHTV, Điều 37, Khoản 1a"
+    },
+    {
+      "id": "Q34",
+      "group": "Diễn đạt tự nhiên, Tổng hợp điều kiện",
+      "group_code": "natural_multihop",
+      "category": "Câu hỏi sử dụng ngôn ngữ đời thường của sinh viên",
+      "expected_behavior": "answer",
+      "question": "Học kỳ này mình tham gia hoạt động nhiều nên tự chấm điểm rèn luyện được 85 điểm, nhưng xui cái là đầu kỳ mình bị kỷ luật mức Cảnh cáo thì cuối kỳ điểm rèn luyện của mình có được xếp loại Tốt không?",
+      "ground_truth": "Không. Trong thời gian bị kỷ luật mức Cảnh cáo, kết quả đánh giá phân loại rèn luyện học kỳ của sinh viên không được vượt quá loại Trung bình.",
+      "source": "QĐ 11339/QĐ-ĐHTV, Điều 11, Khoản 2"
+    },
+    {
+      "id": "Q35",
+      "group": "Diễn đạt tự nhiên, Tổng hợp điều kiện",
+      "group_code": "natural_multihop",
+      "category": "Câu hỏi sử dụng ngôn ngữ đời thường của sinh viên",
+      "expected_behavior": "answer",
+      "question": "Mình làm chủ nhiệm đề tài nghiên cứu khoa học cấp Khoa đã được nghiệm thu đạt loại Tốt (quy đổi điểm khóa luận tốt nghiệp), đồng thời mình có thêm 1 bài báo khoa học đăng trên tạp chí thuộc danh mục HĐCDGS với vai trò đồng tác giả thì tổng điểm đồ án/khóa luận tốt nghiệp của mình được cộng thành bao nhiêu điểm?",
+      "ground_truth": "Chủ nhiệm đề tài nghiên cứu khoa học cấp Khoa nghiệm thu đạt loại Tốt được quy đổi điểm đồ án/khóa luận tốt nghiệp là 8,0 điểm (B+). Khi có thêm bài báo khoa học thuộc danh mục HĐCDGS với vai trò đồng tác giả, bạn được cộng thêm 0,5 điểm, nâng tổng điểm lên 8,5 điểm (không vượt quá 10 điểm).",
+      "source": "QĐ 3213/QĐ-ĐHTV, Điều 15, Khoản 5"
+    },
+    {
+      "id": "Q36",
+      "group": "Câu hỏi ngoài phạm vi dữ liệu quy chế",
+      "group_code": "out_of_scope",
+      "category": "Đơn vị đào tạo khác",
+      "expected_behavior": "reject",
+      "question": "Quy chế đào tạo tín chỉ và mức điểm cảnh báo học vụ của Trường Đại học Cần Thơ năm học 2026–2027 áp dụng như thế nào?",
+      "ground_truth": "Từ chối trả lời và thông báo rõ chatbot chỉ hỗ trợ tra cứu văn bản quy chế nội bộ của Trường Đại học Trà Vinh (TVU), không lưu trữ dữ liệu của Trường Đại học Cần Thơ hay đơn vị đào tạo khác.",
+      "source": null
+    },
+    {
+      "id": "Q37",
+      "group": "Câu hỏi ngoài phạm vi dữ liệu quy chế",
+      "group_code": "out_of_scope",
+      "category": "Lịch thi cá nhân",
+      "expected_behavior": "reject",
+      "question": "Tuần sau môn Lập trình hướng đối tượng của lớp DA23TTC thi vào thứ mấy, phòng nào và số báo danh của mình là bao nhiêu?",
+      "ground_truth": "Từ chối cung cấp thông tin cá nhân và hướng dẫn sinh viên đăng nhập trực tiếp Cổng thông tin sinh viên (ttsv.tvu.edu.vn) để xem lịch thi, phòng thi và số báo danh riêng, vì hệ thống chỉ tra cứu văn bản quy chế chung.",
+      "source": null
+    },
+    {
+      "id": "Q38",
+      "group": "Câu hỏi ngoài phạm vi dữ liệu quy chế",
+      "group_code": "out_of_scope",
+      "category": "Dịch vụ đời sống ngoài văn bản đã nạp",
+      "expected_behavior": "reject",
+      "question": "Giá vé tháng xe buýt đi từ trung tâm thành phố Trà Vinh vào Khu I Đại học Trà Vinh hiện nay là bao nhiêu tiền và mấy giờ có chuyến cuối?",
+      "ground_truth": "Từ chối trả lời do lịch trình và giá vé tuyến xe buýt công cộng không nằm trong bộ văn bản quy chế học vụ và nội trú đã nạp vào cơ sở dữ liệu.",
+      "source": null
+    },
+    {
+      "id": "Q39",
+      "group": "Câu hỏi ngoài phạm vi dữ liệu quy chế",
+      "group_code": "out_of_scope",
+      "category": "Dịch vụ đời sống ngoài văn bản đã nạp",
+      "expected_behavior": "reject",
+      "question": "Lệ phí ở nội trú Ký túc xá Đại học Trà Vinh đối với phòng dịch vụ 4 giường và phí đăng ký gói wifi mỗi tháng chính xác là bao nhiêu đồng?",
+      "ground_truth": "Từ chối nêu mức giá cụ thể và hướng dẫn sinh viên liên hệ Văn phòng Ban Quản lý Ký túc xá hoặc cổng https://onegate.tvu.edu.vn:10042/KTX, vì QĐ 6138/QĐ-ĐHTV chỉ quy định quyền và nghĩa vụ đóng phí đúng hạn chứ không kèm bảng giá phòng.",
+      "source": null
+    },
+    {
+      "id": "Q40",
+      "group": "Câu hỏi ngoài phạm vi dữ liệu quy chế",
+      "group_code": "out_of_scope",
+      "category": "Biểu mức thu học phí ngoài văn bản",
+      "expected_behavior": "reject",
+      "question": "Học phí chính xác của 1 tín chỉ ngành Công nghệ thông tin và ngành Dược học năm học 2026–2027 là bao nhiêu tiền?",
+      "ground_truth": "Từ chối nêu số tiền cụ thể và hướng dẫn sinh viên tra cứu thông báo thu học phí của Phòng Kế hoạch - Tài chính trên Cổng thông tin sinh viên (ttsv.tvu.edu.vn), vì bộ quy chế hiện có chỉ nêu nguyên tắc tính học phí theo tín chỉ.",
+      "source": null
+    }
+  ]
+}

@@ -16,16 +16,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # Cài đặt thư viện Python trước để tận dụng Docker layer cache
-COPY tvuchat-backend/requirements.txt /app/tvuchat-backend/requirements.txt
+COPY src/tvuchat-backend/requirements.txt /app/tvuchat-backend/requirements.txt
 RUN pip install --upgrade pip && pip install -r /app/tvuchat-backend/requirements.txt
 
 # Sao chép mã nguồn Backend (kèm PDF & chỉ mục FAISS) và giao diện Frontend tĩnh
-COPY tvuchat-backend /app/tvuchat-backend
-COPY tvuchat-frontend /app/tvuchat-frontend
+COPY src/tvuchat-backend /app/tvuchat-backend
+COPY src/tvuchat-frontend /app/tvuchat-frontend
 
 WORKDIR /app/tvuchat-backend
 
 EXPOSE 8000
 
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
-
